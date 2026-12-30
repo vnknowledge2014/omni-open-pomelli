@@ -2,9 +2,12 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import LabsFlask from '$lib/components/LabsFlask.svelte';
+	import LocaleSwitcher from '$lib/components/LocaleSwitcher.svelte';
 	import PomelliAgentPanel from '$lib/components/PomelliAgentPanel.svelte';
 	import { appState } from '$lib/client/state.svelte';
+	import { tour } from '$lib/client/tour.svelte';
 	import { pomelliGap } from '$lib/gap/pomelli-client';
+	import { t, type TranslationKey } from '$lib/i18n/index.svelte';
 
 	let { children } = $props();
 	let navExpanded = $state(false);
@@ -17,14 +20,20 @@
 		bdnaOpen = false;
 	});
 
-	const navItems = [
-		{ id: 'bdna', label: 'Business Profile', href: '/bdna', icon: 'genetics' },
-		{ id: 'campaigns', label: 'Campaigns', href: '/campaigns', icon: 'campaign' },
-		{ id: 'photoshoot', label: 'Photoshoot', href: '/photoshoot', icon: 'photo_camera' },
-		{ id: 'video', label: 'Promo Video', href: '/video', icon: 'smart_display', badge: 'New' },
-		{ id: 'brand-book', label: 'Brand Book', href: '/brand-book', icon: 'menu_book' },
-		{ id: 'website', label: 'Websites', href: '/website', icon: 'web' },
-		{ id: 'growth', label: 'Growth & SEO', href: '/growth', icon: 'travel_explore', badge: 'Pro' }
+	const navItems: Array<{
+		id: string;
+		labelKey: TranslationKey;
+		href: string;
+		icon: string;
+		badgeKey?: TranslationKey;
+	}> = [
+		{ id: 'bdna', labelKey: 'nav.bdna', href: '/bdna', icon: 'genetics' },
+		{ id: 'campaigns', labelKey: 'nav.campaigns', href: '/campaigns', icon: 'campaign' },
+		{ id: 'photoshoot', labelKey: 'nav.photoshoot', href: '/photoshoot', icon: 'photo_camera' },
+		{ id: 'video', labelKey: 'nav.video', href: '/video', icon: 'smart_display', badgeKey: 'nav.badgeNew' },
+		{ id: 'brand-book', labelKey: 'nav.brandBook', href: '/brand-book', icon: 'menu_book' },
+		{ id: 'website', labelKey: 'nav.website', href: '/website', icon: 'web' },
+		{ id: 'growth', labelKey: 'nav.growth', href: '/growth', icon: 'travel_explore', badgeKey: 'nav.badgePro' }
 	];
 
 	function isActive(href: string): boolean {
@@ -84,13 +93,13 @@
 		<div class="launch-banner no-print">
 			<div class="launch-banner-inner">
 				<span class="material-symbols-outlined" style="font-size:17px;">campaign</span>
-				<span>Launch alert! Generate 4 new types of promo videos in minutes.</span>
-				<a href="/video" class="launch-banner-link">Try it out.</a>
+				<span>{t('nav.banner')}</span>
+				<a href="/video" class="launch-banner-link">{t('nav.bannerCta')}</a>
 			</div>
 			<button
 				type="button"
 				class="btn-icon launch-banner-close"
-				aria-label="Dismiss notification"
+				aria-label={t('nav.dismiss')}
 				onclick={() => {
 					appState.bannerDismissed = true;
 					void pomelliGap.setAppSetting('banner_dismissed', true);
@@ -108,7 +117,7 @@
 				<button
 					type="button"
 					class="rail-logo"
-					aria-label={navExpanded ? 'Collapse sidebar' : 'Expand sidebar'}
+					aria-label={navExpanded ? t('nav.collapse') : t('nav.expand')}
 					onclick={() => (navExpanded = !navExpanded)}
 				>
 					{#if navExpanded}
@@ -120,7 +129,7 @@
 					{/if}
 				</button>
 				{#if !navExpanded}
-					<span class="rail-tooltip" role="tooltip">Expand menu</span>
+					<span class="rail-tooltip" role="tooltip">{t('nav.expandTooltip')}</span>
 				{/if}
 			</div>
 
@@ -155,7 +164,7 @@
 							>
 								<span class="material-symbols-outlined">{item.icon}</span>
 								{#if navExpanded}
-									<span class="rail-label">{item.label}</span>
+									<span class="rail-label">{t(item.labelKey)}</span>
 									<span class="material-symbols-outlined rail-chevron">
 										{bdnaOpen ? 'expand_less' : 'expand_more'}
 									</span>
@@ -169,14 +178,14 @@
 										class={[pathname === '/bdna' && 'sub-active']}
 										onclick={() => (bdnaOpen = false)}
 									>
-										Overview
+										{t('nav.bdnaOverview')}
 									</a>
 									<a
 										href="/bdna/catalog"
 										class={[pathname === '/bdna/catalog' && 'sub-active']}
 										onclick={() => (bdnaOpen = false)}
 									>
-										<span>Catalog</span>
+										<span>{t('nav.bdnaCatalog')}</span>
 										<span class="dot"></span>
 									</a>
 									<a
@@ -184,21 +193,21 @@
 										class={[pathname === '/bdna/assets' && 'sub-active']}
 										onclick={() => (bdnaOpen = false)}
 									>
-										Assets
+										{t('nav.bdnaAssets')}
 									</a>
 								</div>
 							{:else if !navExpanded && bdnaOpen}
 								<!-- Invisible hover bridge keeps flyout open while cursor crosses gap -->
 								<div class="rail-flyout-bridge">
-									<div class="rail-flyout" role="menu" tabindex="-1" aria-label="Business Profile">
-										<div class="rail-flyout-title">Business Profile</div>
+									<div class="rail-flyout" role="menu" tabindex="-1" aria-label={t('nav.bdna')}>
+										<div class="rail-flyout-title">{t('nav.bdna')}</div>
 										<a
 											href="/bdna"
 											role="menuitem"
 											class={[pathname === '/bdna' && 'sub-active']}
 											onclick={() => (bdnaOpen = false)}
 										>
-											Overview
+											{t('nav.bdnaOverview')}
 										</a>
 										<a
 											href="/bdna/catalog"
@@ -206,7 +215,7 @@
 											class={[pathname === '/bdna/catalog' && 'sub-active']}
 											onclick={() => (bdnaOpen = false)}
 										>
-											<span>Catalog</span>
+											<span>{t('nav.bdnaCatalog')}</span>
 											<span class="dot"></span>
 										</a>
 										<a
@@ -215,7 +224,7 @@
 											class={[pathname === '/bdna/assets' && 'sub-active']}
 											onclick={() => (bdnaOpen = false)}
 										>
-											Assets
+											{t('nav.bdnaAssets')}
 										</a>
 									</div>
 								</div>
@@ -227,18 +236,18 @@
 								href={item.href}
 								class={['rail-item', isActive(item.href) && 'active']}
 								aria-current={isActive(item.href) ? 'page' : undefined}
-								aria-label={navExpanded ? undefined : item.label}
+								aria-label={navExpanded ? undefined : t(item.labelKey)}
 							>
 								<span class="material-symbols-outlined">{item.icon}</span>
 								{#if navExpanded}
-									<span class="rail-label">{item.label}</span>
-									{#if item.badge}
-										<span class="new-badge">{item.badge}</span>
+									<span class="rail-label">{t(item.labelKey)}</span>
+									{#if item.badgeKey}
+										<span class="new-badge">{t(item.badgeKey)}</span>
 									{/if}
 								{/if}
 							</a>
 							{#if !navExpanded}
-								<span class="rail-tooltip" role="tooltip">{item.label}</span>
+								<span class="rail-tooltip" role="tooltip">{t(item.labelKey)}</span>
 							{/if}
 						</div>
 					{/if}
@@ -249,19 +258,19 @@
 				<button
 					type="button"
 					class="rail-bottom"
-					aria-label="Switch Business Profile"
+					aria-label={t('topbar.menuSwitchBrand')}
 					onclick={() => (appState.switchBusinessOpen = true)}
 				>
 					<span class="rail-g-mark">G</span>
 					{#if navExpanded}
 						<span class="rail-biz-name">
-							{appState.activeBusiness?.name || 'Switch Brand'}
+							{appState.activeBusiness?.name || t('nav.switchBrand')}
 						</span>
 					{/if}
 				</button>
 				{#if !navExpanded}
 					<span class="rail-tooltip" role="tooltip">
-						{appState.activeBusiness?.name || 'Switch Business'}
+						{appState.activeBusiness?.name || t('nav.switchBrand')}
 					</span>
 				{/if}
 			</div>
@@ -273,8 +282,22 @@
 				<div class="topbar-actions">
 					<button
 						type="button"
+						class="provider-pill tour-topbar-pill"
+						data-tour="tour-trigger"
+						title={t('topbar.tourDemoTitle')}
+						onclick={() => tour.openHub('guide')}
+					>
+						<span class="material-symbols-outlined" style="font-size:15px; color:var(--pomelli-primary);">school</span>
+						<span class="provider-pill-text">{t('topbar.tourDemo')}</span>
+					</button>
+
+					<LocaleSwitcher id="ws-locale-popover" compact />
+
+					<button
+						type="button"
 						class="provider-pill"
-						title="Configure AI Providers & Routing"
+						data-tour="provider-pill"
+						title={t('topbar.providersTitle')}
 						onclick={() => {
 							appState.providerHubTab = 'routing';
 							appState.providerHubOpen = true;
@@ -287,8 +310,9 @@
 					<button
 						type="button"
 						class={['btn-icon', appState.agentOpen && 'agent-btn-active']}
-						aria-label="Toggle Pomelli Agent"
-						title="Pomelli Agent"
+						data-tour="agent-toggle"
+						aria-label={t('topbar.agent')}
+						title={t('topbar.agent')}
 						onclick={() => (appState.agentOpen = !appState.agentOpen)}
 					>
 						<span class="material-symbols-outlined">rocket_launch</span>
@@ -298,7 +322,7 @@
 						type="button"
 						class="btn-icon"
 						popovertarget="ws-more-menu"
-						aria-label="More options"
+						aria-label={t('topbar.more')}
 					>
 						<span class="material-symbols-outlined">more_vert</span>
 					</button>
@@ -316,12 +340,23 @@
 							class="popover-item"
 							onclick={() => {
 								closeMoreMenu();
+								tour.openHub('demo');
+							}}
+						>
+							<span class="material-symbols-outlined">science</span>
+							{t('topbar.menuTourDemo')}
+						</button>
+						<button
+							type="button"
+							class="popover-item"
+							onclick={() => {
+								closeMoreMenu();
 								appState.providerHubTab = 'routing';
 								appState.providerHubOpen = true;
 							}}
 						>
 							<span class="material-symbols-outlined">hub</span>
-							AI Providers &amp; Gateways
+							{t('topbar.menuProviders')}
 						</button>
 						<button
 							type="button"
@@ -333,7 +368,7 @@
 							}}
 						>
 							<span class="material-symbols-outlined">bolt</span>
-							System-1 Decision Engine
+							{t('topbar.menuSystem1')}
 						</button>
 						<button
 							type="button"
@@ -344,7 +379,7 @@
 							}}
 						>
 							<span class="material-symbols-outlined">swap_horiz</span>
-							Switch Business Profile
+							{t('topbar.menuSwitchBrand')}
 						</button>
 						<button
 							type="button"
@@ -355,18 +390,19 @@
 							}}
 						>
 							<span class="material-symbols-outlined">download</span>
-							Download Business Data
+							{t('topbar.menuExport')}
 						</button>
 						<button
 							type="button"
 							class="popover-item"
 							onclick={() => {
 								closeMoreMenu();
+								appState.reaModalTab = 'parity';
 								appState.reaModalOpen = true;
 							}}
 						>
 							<span class="material-symbols-outlined">fact_check</span>
-							REA Evidence Ledger
+							{t('topbar.menuRea')}
 						</button>
 						<hr class="popover-sep" />
 						<button
@@ -379,7 +415,7 @@
 							}}
 						>
 							<span class="material-symbols-outlined">delete_forever</span>
-							Reset Business Profile
+							{t('topbar.menuReset')}
 						</button>
 					</div>
 

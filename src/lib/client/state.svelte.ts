@@ -22,6 +22,7 @@ class AppState {
 	providerHubOpen = $state(false);
 	providerHubTab = $state<'routing' | 'providers' | 'system1'>('routing');
 	reaModalOpen = $state(false);
+	reaModalTab = $state<'parity' | 'ledger' | 'gap'>('parity');
 	switchBusinessOpen = $state(false);
 	bannerDismissed = $state(false);
 	toastMessage = $state<string | null>(null);

@@ -2,6 +2,7 @@
 	import { goto } from '$app/navigation';
 	import { appState, attachDialogLightDismiss } from '$lib/client/state.svelte';
 	import { pomelliGap } from '$lib/gap/pomelli-client';
+	import { t } from '$lib/i18n/index.svelte';
 	import { EDITORIAL_DEFAULTS } from '$lib/shared/showcase-media';
 	import { rgbToHslCmyk, type ColorSpaceInfo } from '$lib/wasm/engine';
 	import type { AssetItem, BrandBookRecord } from '$lib/shared/types';
@@ -132,12 +133,12 @@
 
 <div class="page-head no-print">
 	<h1 class="pomelli-heading" style="font-size:34px;">Your Brand Book</h1>
-	<p class="page-sub">A Brand Book generated from your Business Profile.</p>
+	<p class="page-sub">{t('page.brandBook.intro')}</p>
 </div>
 
 {#if book && biz}
 	<div class="bb-shell">
-		<div class="bb-topbar no-print">
+		<div class="bb-topbar no-print" data-tour="brand-book-bar">
 			<span class={['chip', book.published ? 'chip-success' : 'chip-danger']}>
 				{book.published ? 'Brand Book published' : 'Brand Book not published'}
 			</span>

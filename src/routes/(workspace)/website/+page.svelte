@@ -2,6 +2,7 @@
 	import { goto } from '$app/navigation';
 	import { appState } from '$lib/client/state.svelte';
 	import { pomelliGap } from '$lib/gap/pomelli-client';
+	import { t } from '$lib/i18n/index.svelte';
 	import type { WebsiteVersionRecord } from '$lib/shared/types';
 
 	let versions = $state<WebsiteVersionRecord[]>([]);
@@ -87,14 +88,14 @@
 </script>
 
 <div class="web-intro">
-	Your site is built from your Business Profile. Feel free to edit anytime.
+	{t('page.website.intro')}
 </div>
 
 <div class={['web-grid', editDrawerOpen && 'with-drawer']}>
 	<div class="web-main">
 		<div class="preview-shell">
 			{#if !generating}
-				<div class="web-bar">
+				<div class="web-bar" data-tour="website-bar">
 					<span class={['chip', activeVersion?.published ? 'chip-success' : 'chip-danger']}>
 						{activeVersion?.published ? 'Your website is published' : 'Your website is not published'}
 					</span>

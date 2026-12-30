@@ -2,6 +2,7 @@
 	import { goto } from '$app/navigation';
 	import { appState, attachDialogLightDismiss } from '$lib/client/state.svelte';
 	import { pomelliGap } from '$lib/gap/pomelli-client';
+	import { t } from '$lib/i18n/index.svelte';
 	import { MODEL_PREF_FAN_IMAGE } from '$lib/shared/showcase-media';
 	import { wcagContrastRatio, rgbToHslCmyk } from '$lib/wasm/engine';
 	import { BRAND_FONT_OPTIONS, type BusinessProfile, type SystemOneBatchResult } from '$lib/shared/types';
@@ -85,8 +86,12 @@
 						}
 					},
 					ready: {
-						type: 'noul',
-						instructions: 'Ready to launch full multi-channel marketing campaigns?'
+						type: 'choice',
+						instructions: 'Ready to launch full multi-channel marketing campaigns?',
+						criteria: {
+							ready: 'Enough brand context to launch marketing campaigns',
+							needs_more_info: 'Missing key brand positioning or details'
+						}
 					}
 				}
 			});
@@ -156,14 +161,14 @@
 	</div>
 {:else}
 	<div class="bdna-page">
-		<div class="page-head">
-			<h1 class="pomelli-heading" style="font-size:34px;">Your Business Profile</h1>
+		<div class="page-head" data-tour="bdna-header">
+			<h1 class="pomelli-heading" style="font-size:34px;">{t('page.bdna.title')}</h1>
 			<p class="page-sub">
-				Unlock the power to generate product photos, marketing campaigns, and more
+				{t('page.bdna.sub')}
 			</p>
 		</div>
 
-		<section class="profile-shell" aria-label="Business Profile editor">
+		<section class="profile-shell" aria-label={t('page.bdna.title')}>
 			<div class="seg-tabs" role="tablist" aria-label="Business profile sections">
 				<button
 					type="button"
@@ -172,7 +177,7 @@
 					class={['seg-tab', activeTab === 'overview' && 'active']}
 					onclick={() => (activeTab = 'overview')}
 				>
-					Brand overview
+					{t('page.bdna.tabOverview')}
 				</button>
 				<button
 					type="button"
@@ -181,7 +186,7 @@
 					class={['seg-tab', activeTab === 'details' && 'active']}
 					onclick={() => (activeTab = 'details')}
 				>
-					Business details
+					{t('page.bdna.tabDetails')}
 				</button>
 			</div>
 

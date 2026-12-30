@@ -4,6 +4,7 @@
 	import { appState } from '$lib/client/state.svelte';
 	import { startDictation, type DictationHandle } from '$lib/client/speech';
 	import { pomelliGap } from '$lib/gap/pomelli-client';
+	import { i18n, t } from '$lib/i18n/index.svelte';
 	import type { AgentMessageRecord } from '$lib/shared/types';
 
 	let {
@@ -34,6 +35,7 @@
 		}
 		listening = true;
 		dictationHandle = startDictation({
+			lang: i18n.speechLang,
 			onResult: (transcript, isFinal) => {
 				if (isFinal) input = input ? `${input} ${transcript}` : transcript;
 			},
@@ -74,7 +76,7 @@
 		const text = input.trim();
 		if (!text || sending) return;
 		sending = true;
-		streamStage = 'Connecting AG-UI v1.0 stream…';
+		streamStage = t('agent.connectAgui');
 		input = '';
 		const tempId = `tmp_${Date.now()}`;
 		messages = [
@@ -92,7 +94,7 @@
 		];
 		scrollToBottom();
 		try {
-			const pageCtx = page.url.pathname;
+			const pageCtx = `${page.url.pathname} [lang=${i18n.locale}]`;
 			const streamed = await pomelliGap
 				.streamAgUiAgent(businessId, text, pageCtx, (evt) => {
 					if (evt.type === 'RUN_STARTED') streamStage = 'AG-UI Run started · Cedar verified…';
@@ -129,11 +131,11 @@
 	}
 </script>
 
-<aside class="agent-panel" aria-label="Pomelli Agent">
+<aside class="agent-panel" aria-label={t('agent.title')}>
 	<div class="agent-header">
 		<div class="agent-title-row">
 			<span class="material-symbols-outlined" style="font-size:18px; color:#f3f3ee;">rocket_launch</span>
-			<span class="agent-title">Pomelli Agent</span>
+			<span class="agent-title">{t('agent.title')}</span>
 		</div>
 		{#if onClose}
 			<button type="button" class="btn-icon agent-close" aria-label="Close chat" onclick={onClose}>
@@ -149,7 +151,7 @@
 					Hi 👋 I'm an agent in Pomelli, your go-to AI here to team up on building
 					<strong>{appState.activeBusiness?.name || 'your brand'}</strong>.
 				</p>
-				<p>Ask for campaign ideas, studio shots, or jump directly into a workflow below.</p>
+				<p>{t('agent.greeting')}</p>
 				<div class="agent-actions">
 					<button type="button" class="action-pill" onclick={() => goto('/photoshoot')}>
 						<span class="material-symbols-outlined" style="font-size:15px;">open_in_new</span>
@@ -196,7 +198,7 @@
 		{#if sending}
 			<div class="msg-thinking">
 				<span class="spinner"></span>
-				<span>{streamStage || 'Routing via GAP System-1 & thinking...'}</span>
+				<span>{streamStage || t('agent.thinking')}</span>
 			</div>
 		{/if}
 	</div>
@@ -213,8 +215,8 @@
 			</button>
 			<input
 				type="text"
-				placeholder="Enter your message"
-				aria-label="Enter your message"
+				placeholder={t('agent.placeholder')}
+				aria-label={t('agent.placeholder')}
 				bind:value={input}
 				onkeydown={onKeydown}
 				disabled={sending}

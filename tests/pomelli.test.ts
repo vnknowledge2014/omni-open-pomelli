@@ -16,6 +16,11 @@ import {
 	INSTALLED_SKILL_PACKS
 } from '../src/lib/shared/growth-skills';
 import { GapClient } from '../src/lib/gap/sdk/client';
+import { en } from '../src/lib/i18n/dictionaries/en';
+import { vi } from '../src/lib/i18n/dictionaries/vi';
+import { zh } from '../src/lib/i18n/dictionaries/zh';
+import { ja } from '../src/lib/i18n/dictionaries/ja';
+import { LOCALES } from '../src/lib/i18n/types';
 
 describe('Pomelli Open — Shared Assets & WASM Engine', () => {
 	it('exposes exact 43 photoshoot templates across 7 categories', () => {
@@ -86,6 +91,33 @@ describe('Pomelli Open — Shared Assets & WASM Engine', () => {
 			styleId: 0
 		});
 		expect(geom).toBeDefined();
+	});
+
+	it('maintains 100% i18n key parity across EN, VI, CN (zh), and JP (ja) including all 11 tour stops & 10 E2E stages', () => {
+		expect(LOCALES.map((l) => l.short)).toEqual(['EN', 'VI', 'CN', 'JP']);
+		const baseKeys = Object.keys(en).sort();
+		for (const [code, dict] of [
+			['vi', vi],
+			['zh', zh],
+			['ja', ja]
+		] as const) {
+			expect(Object.keys(dict).sort(), `key parity mismatch for ${code}`).toEqual(baseKeys);
+			for (const k of baseKeys) {
+				expect(dict[k as keyof typeof dict].trim().length, `empty key ${code}:${k}`).toBeGreaterThan(0);
+			}
+		}
+		for (let i = 1; i <= 11; i++) {
+			expect(en[`tour.s${i}.title` as keyof typeof en]).toBeTruthy();
+			expect(vi[`tour.s${i}.title` as keyof typeof vi]).toBeTruthy();
+			expect(zh[`tour.s${i}.title` as keyof typeof zh]).toBeTruthy();
+			expect(ja[`tour.s${i}.title` as keyof typeof ja]).toBeTruthy();
+		}
+		for (let i = 1; i <= 10; i++) {
+			expect(en[`demo.st${i}.title` as keyof typeof en]).toBeTruthy();
+			expect(vi[`demo.st${i}.title` as keyof typeof vi]).toBeTruthy();
+			expect(zh[`demo.st${i}.title` as keyof typeof zh]).toBeTruthy();
+			expect(ja[`demo.st${i}.title` as keyof typeof ja]).toBeTruthy();
+		}
 	});
 });
 

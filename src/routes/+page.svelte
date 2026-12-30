@@ -1,7 +1,10 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import LabsFlask from '$lib/components/LabsFlask.svelte';
+	import LocaleSwitcher from '$lib/components/LocaleSwitcher.svelte';
 	import { appState } from '$lib/client/state.svelte';
+	import { tour } from '$lib/client/tour.svelte';
+	import { t } from '$lib/i18n/index.svelte';
 	import { LANDING_COLLAGE_IMAGES } from '$lib/shared/showcase-media';
 
 	function start() {
@@ -31,6 +34,7 @@
 			<span>Google Labs · <strong>Pomelli Open</strong></span>
 		</a>
 		<div class="header-actions">
+			<LocaleSwitcher id="landing-locale-popover" compact />
 			<button
 				type="button"
 				class="header-pill"
@@ -45,10 +49,13 @@
 			<button
 				type="button"
 				class="header-pill"
-				onclick={() => (appState.reaModalOpen = true)}
+				onclick={() => {
+					appState.reaModalTab = 'parity';
+					appState.reaModalOpen = true;
+				}}
 			>
 				<span class="material-symbols-outlined" style="font-size:14px;">fact_check</span>
-				REA Ledger
+				{t('landing.rea')}
 			</button>
 		</div>
 	</header>
@@ -103,11 +110,17 @@
 
 		<div class="hero-center">
 			<h1 class="hero-title">Pomelli</h1>
-			<p class="hero-sub">Easily generate on-brand content for your business</p>
+			<p class="hero-sub">{t('landing.sub')}</p>
 			<div class="hero-cta-stack">
-				<button type="button" class="btn-pill btn-primary cta-hero" onclick={start}>
-					Let's get started
-				</button>
+				<div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+					<button type="button" class="btn-pill btn-primary cta-hero" onclick={start}>
+						{t('landing.cta')}
+					</button>
+					<button type="button" class="btn-pill btn-olive cta-hero" onclick={() => tour.openHub('demo')}>
+						<span class="material-symbols-outlined" style="font-size:18px;">school</span>
+						{t('landing.tourCta')}
+					</button>
+				</div>
 				<div class="hero-meta">
 					Ollama · Anthropic · Google · OpenAI · DeepSeek · MiniMax · GLM · 9Router · LiteLLM · OpenRouter · System-1
 				</div>

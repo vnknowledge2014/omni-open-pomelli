@@ -2,6 +2,7 @@
 	import { goto } from '$app/navigation';
 	import { appState, attachDialogLightDismiss } from '$lib/client/state.svelte';
 	import { pomelliGap } from '$lib/gap/pomelli-client';
+	import { t } from '$lib/i18n/index.svelte';
 	import { recordStoryboardWebm } from '$lib/client/studio';
 	import {
 		VIDEO_HOOK_FORMULAS,
@@ -196,13 +197,13 @@
 </script>
 
 <div class="page-head">
-	<h1 class="pomelli-heading" style="font-size:38px;">Promo Video</h1>
-	<p class="page-sub">What video type aligns best with your goals?</p>
+	<h1 class="pomelli-heading" style="font-size:38px;">{t('page.video.title')}</h1>
+	<p class="page-sub">{t('page.video.sub')}</p>
 </div>
 
 {#if !selectedType}
 	<!-- Exact 4 vertical editorial video posters (matching step_47_media_0.png) -->
-	<div class="video-grid">
+	<div class="video-grid" data-tour="video-modes">
 		{#each types as t (t.id)}
 			<button
 				type="button"

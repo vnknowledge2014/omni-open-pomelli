@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { appState, attachDialogLightDismiss } from '$lib/client/state.svelte';
 	import { pomelliGap } from '$lib/gap/pomelli-client';
+	import { t } from '$lib/i18n/index.svelte';
 	import type { A2aAgentCard, McpToolDefinition } from '$lib/gap/sdk/types';
 
 	interface ParityScreen {
@@ -52,6 +53,7 @@
 		if (!dialogEl) return;
 		const cleanup = attachDialogLightDismiss(dialogEl);
 		if (appState.reaModalOpen && !dialogEl.open) {
+			activeTab = appState.reaModalTab;
 			dialogEl.showModal();
 			load();
 		} else if (!appState.reaModalOpen && dialogEl.open) {
@@ -93,7 +95,7 @@
 >
 	<div class="rea-head">
 		<div>
-			<h2 id="rea-title" class="pomelli-heading" style="font-size:24px;">1:1 Parity Audit &amp; REA Evidence</h2>
+			<h2 id="rea-title" class="pomelli-heading" style="font-size:24px;">{t('dialog.reaTitle')}</h2>
 			{#if parentId}
 				<div class="chip chip-lime ev-chip">
 					Evidence ID: {parentId}
@@ -114,7 +116,7 @@
 			onclick={() => (activeTab = 'parity')}
 		>
 			<span class="material-symbols-outlined" style="font-size:16px;">compare</span>
-			1:1 Visual Parity Audit
+			{t('dialog.tabParity')}
 		</button>
 		<button
 			type="button"
@@ -124,7 +126,7 @@
 			onclick={() => (activeTab = 'ledger')}
 		>
 			<span class="material-symbols-outlined" style="font-size:16px;">fact_check</span>
-			REA Finding Ledger
+			{t('dialog.tabLedger')}
 		</button>
 		<button
 			type="button"
@@ -134,7 +136,7 @@
 			onclick={() => (activeTab = 'gap')}
 		>
 			<span class="material-symbols-outlined" style="font-size:16px;">hub</span>
-			GAP v2.2.0 Native
+			{t('dialog.tabGap')}
 		</button>
 	</div>
 

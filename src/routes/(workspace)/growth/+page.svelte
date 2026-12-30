@@ -2,6 +2,7 @@
 	import { goto } from '$app/navigation';
 	import { appState } from '$lib/client/state.svelte';
 	import { pomelliGap } from '$lib/gap/pomelli-client';
+	import { t } from '$lib/i18n/index.svelte';
 	import { INSTALLED_SKILL_PACKS } from '$lib/shared/growth-skills';
 	import type {
 		AdComplianceResult,
@@ -207,13 +208,13 @@
 </script>
 
 <div class="page-head">
-	<h1 class="pomelli-heading" style="font-size:36px;">Growth &amp; SEO Studio</h1>
+	<h1 class="pomelli-heading" style="font-size:36px;">{t('page.growth.title')}</h1>
 	<p class="page-sub">
-		Beyond Pomelli: Technical SEO &amp; GEO, Unslop CRO Copy, Multi-Platform Ad Testing &amp; 21-Rule Compliance powered by 4 open skill packs.
+		{t('page.growth.sub')}
 	</p>
 </div>
 
-<div class="tabs-bar" role="tablist" aria-label="Growth Studio modules">
+<div class="tabs-bar" role="tablist" aria-label="Growth Studio modules" data-tour="growth-tabs">
 	<button
 		type="button"
 		role="tab"
@@ -222,7 +223,7 @@
 		onclick={() => (activeTab = 'seo')}
 	>
 		<span class="material-symbols-outlined" style="font-size:17px;">travel_explore</span>
-		SEO &amp; GEO Audit
+		{t('page.growth.tabSeo')}
 	</button>
 	<button
 		type="button"
@@ -232,7 +233,7 @@
 		onclick={() => (activeTab = 'cro')}
 	>
 		<span class="material-symbols-outlined" style="font-size:17px;">trending_up</span>
-		CRO &amp; Ad Copy Lab
+		{t('page.growth.tabCro')}
 	</button>
 	<button
 		type="button"
@@ -242,7 +243,7 @@
 		onclick={() => (activeTab = 'compliance')}
 	>
 		<span class="material-symbols-outlined" style="font-size:17px;">verified_user</span>
-		AI Ad Compliance
+		{t('page.growth.tabCompliance')}
 	</button>
 	<button
 		type="button"
@@ -252,7 +253,7 @@
 		onclick={() => (activeTab = 'packs')}
 	>
 		<span class="material-symbols-outlined" style="font-size:17px;">extension</span>
-		Skill Packs (4 Repos)
+		{t('page.growth.tabPacks')}
 	</button>
 </div>
 

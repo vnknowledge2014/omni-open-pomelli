@@ -2,6 +2,7 @@
 	import { goto } from '$app/navigation';
 	import { appState, attachDialogLightDismiss } from '$lib/client/state.svelte';
 	import { pomelliGap } from '$lib/gap/pomelli-client';
+	import { t } from '$lib/i18n/index.svelte';
 	import { EDITORIAL_DEFAULTS, PHOTOSHOOT_LANDING_QUAD } from '$lib/shared/showcase-media';
 	import type { AssetItem } from '$lib/shared/types';
 
@@ -75,8 +76,9 @@
 	}
 </script>
 
-<div class="page-head">
-	<h1 class="pomelli-heading" style="font-size:34px;">Business Profile - Assets</h1>
+<div class="page-head" data-tour="assets-header">
+	<h1 class="pomelli-heading" style="font-size:34px;">{t('nav.bdna')} — {t('page.assets.title')}</h1>
+	<p class="page-sub">{t('page.assets.sub')}</p>
 </div>
 
 <h2 class="section-heading">Images</h2>

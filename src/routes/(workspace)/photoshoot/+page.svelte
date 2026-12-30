@@ -2,6 +2,7 @@
 	import { goto } from '$app/navigation';
 	import { appState } from '$lib/client/state.svelte';
 	import { pomelliGap } from '$lib/gap/pomelli-client';
+	import { t } from '$lib/i18n/index.svelte';
 	import { renderPhotoshootCanvas } from '$lib/client/studio';
 	import {
 		PHOTOSHOOT_CATEGORIES,
@@ -208,17 +209,17 @@
 </script>
 
 <div class="page-head">
-	<h1 class="pomelli-heading" style="font-size:38px;">Photoshoot</h1>
+	<h1 class="pomelli-heading" style="font-size:38px;">{t('page.photoshoot.title')}</h1>
 	<p class="page-sub">
-		Choose a guided template for professional product shots or use our flexible editor to create anything you can imagine.
+		{t('page.photoshoot.sub')}
 	</p>
 </div>
 
 {#if view === 'landing'}
 	<!-- Exact 2-mode landing (matching step_27_media_0.png) -->
-	<div class="mode-grid">
+	<div class="mode-grid" data-tour="photoshoot-hub">
 		<button type="button" class="mode-card" onclick={() => (view = 'guided-1')}>
-			<h2>Create a product photoshoot</h2>
+			<h2>{t('page.photoshoot.guidedTitle')}</h2>
 			<p>Choose a product image and templates to get professional shots</p>
 			<div class="mode-quad">
 				{#each PHOTOSHOOT_LANDING_QUAD as q (q.label)}
@@ -231,7 +232,7 @@
 			</div>
 		</button>
 		<button type="button" class="mode-card" onclick={() => (view = 'flexible')}>
-			<h2>Generate or edit an image</h2>
+			<h2>{t('page.photoshoot.flexibleTitle')}</h2>
 			<p>Describe the image you want with a prompt or edit an existing one</p>
 			<div class="flex-preview">
 				<div class="flex-preview-inner">

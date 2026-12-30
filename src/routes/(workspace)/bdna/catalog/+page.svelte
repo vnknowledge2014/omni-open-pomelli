@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { appState, attachDialogLightDismiss } from '$lib/client/state.svelte';
 	import { pomelliGap } from '$lib/gap/pomelli-client';
+	import { t } from '$lib/i18n/index.svelte';
 	import type { CatalogItem } from '$lib/shared/types';
 
 	let items = $state<CatalogItem[]>([]);
@@ -114,10 +115,10 @@
 	}
 </script>
 
-<div class="page-head">
-	<h1 class="pomelli-heading" style="font-size:34px;">Business Profile - Catalog</h1>
+<div class="page-head" data-tour="catalog-header">
+	<h1 class="pomelli-heading" style="font-size:34px;">{t('nav.bdna')} — {t('page.catalog.title')}</h1>
 	<p class="page-sub">
-		Here is a catalog of products to use in your campaigns. You can add, edit, or remove products at any time.
+		{t('page.catalog.sub')}
 	</p>
 </div>
 

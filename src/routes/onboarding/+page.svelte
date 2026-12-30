@@ -3,6 +3,7 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import LabsFlask from '$lib/components/LabsFlask.svelte';
+	import LocaleSwitcher from '$lib/components/LocaleSwitcher.svelte';
 	import { appState, attachDialogLightDismiss } from '$lib/client/state.svelte';
 	import { pomelliGap } from '$lib/gap/pomelli-client';
 
@@ -128,7 +129,8 @@
 		{:else}
 			<div></div>
 		{/if}
-		<div class="header-right">
+		<div class="header-right" style="display:flex;align-items:center;gap:8px;">
+			<LocaleSwitcher id="onb-locale-popover" compact />
 			<button
 				type="button"
 				class="chip chip-lime provider-chip"
@@ -145,7 +147,7 @@
 			<h2 id="tok-title" class="consent-title">Things to Know</h2>
 			<div class="consent-copy">
 				<p>
-					Pomelli Open runs locally on your machine with SQLite, Effect-TS, and Rust WASM. All brand data stays on your device.
+					Pomelli Open runs locally on your machine with SQLite, native GraphProtocol (GAP v2.2.0), and Rust WASM. All brand data stays on your device.
 				</p>
 				<p>
 					Active AI models route directly to your configured provider/gateway (default:

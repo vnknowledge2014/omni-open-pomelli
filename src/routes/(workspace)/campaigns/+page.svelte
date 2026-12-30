@@ -4,6 +4,7 @@
 	import { pomelliGap } from '$lib/gap/pomelli-client';
 	import { exportCreativeToPng } from '$lib/client/studio';
 	import { startDictation, type DictationHandle } from '$lib/client/speech';
+	import { i18n, t } from '$lib/i18n/index.svelte';
 	import { CAMPAIGN_FRAMEWORKS, getCampaignFramework } from '$lib/shared/growth-skills';
 	import { EDITORIAL_DEFAULTS } from '$lib/shared/showcase-media';
 	import { computeLayoutGeometry, pickAccessibleTextColor } from '$lib/wasm/engine';
@@ -56,6 +57,7 @@
 		}
 		listening = true;
 		dictationHandle = startDictation({
+			lang: i18n.speechLang,
 			onResult: (transcript, isFinal) => {
 				if (isFinal) prompt = prompt ? `${prompt} ${transcript}` : transcript;
 			},
@@ -298,20 +300,20 @@
 {/snippet}
 
 <div class="page-head">
-	<h1 class="pomelli-heading" style="font-size:38px;">Campaigns</h1>
+	<h1 class="pomelli-heading" style="font-size:38px;">{t('page.campaigns.title')}</h1>
 	<p style="color:var(--pomelli-on-surface-variant); margin:8px 0 0; font-size:14px;">
-		Start from our suggestions or prompt to create a new campaign.
+		{t('page.campaigns.sub')}
 	</p>
 </div>
 
 <!-- Signature glowing prompt composer (matching step_10_media_0.png) -->
-<div class="composer-box">
+<div class="composer-box" data-tour="campaigns-composer">
 	<div style="display:flex; align-items:flex-start; gap:12px;">
 		<textarea
 			class="composer-input"
 			rows="2"
-			aria-label="Describe the campaign you want to create"
-			placeholder="Describe the campaign you want to create"
+			aria-label={t('page.campaigns.placeholder')}
+			placeholder={t('page.campaigns.placeholder')}
 			bind:value={prompt}
 		></textarea>
 		<button
@@ -334,7 +336,7 @@
 				popovertarget="cmp-product-popover"
 			>
 				<span class="material-symbols-outlined">shopping_bag</span>
-				<span class="pill-text">{selectedProduct ? selectedProduct.title : 'Product'}</span>
+				<span class="pill-text">{selectedProduct ? selectedProduct.title : t('page.campaigns.product')}</span>
 			</button>
 			<div
 				id="cmp-product-popover"
@@ -391,7 +393,7 @@
 				popovertarget="cmp-images-popover"
 			>
 				<span class="material-symbols-outlined">photo_library</span>
-				<span>{selectedAssetIds.length > 0 ? `Images (${selectedAssetIds.length})` : 'Images'}</span>
+				<span>{selectedAssetIds.length > 0 ? `${t('page.campaigns.images')} (${selectedAssetIds.length})` : t('page.campaigns.images')}</span>
 			</button>
 			<div
 				id="cmp-images-popover"
@@ -453,7 +455,7 @@
 				popovertarget="cmp-ratio-popover"
 			>
 				<span class="material-symbols-outlined">aspect_ratio</span>
-				<span>{aspectRatioPicked ? activeRatioSpec.label : 'Aspect Ratio'}</span>
+				<span>{aspectRatioPicked ? activeRatioSpec.label : t('page.campaigns.ratio')}</span>
 				<span class="material-symbols-outlined drop-icon">arrow_drop_down</span>
 			</button>
 			<div
@@ -491,7 +493,7 @@
 				popovertarget="cmp-framework-popover"
 			>
 				<span class="material-symbols-outlined">psychology</span>
-				<span>{selectedFramework === 'pomelli-standard' ? 'Framework' : activeFrameworkSpec.shortLabel}</span>
+				<span>{selectedFramework === 'pomelli-standard' ? t('page.campaigns.framework') : activeFrameworkSpec.shortLabel}</span>
 				<span class="material-symbols-outlined drop-icon">arrow_drop_down</span>
 			</button>
 			<div
@@ -524,10 +526,10 @@
 		<button type="button" class="btn-pill btn-primary generate-cta" onclick={() => generateBrief()} disabled={generating}>
 			{#if generating}
 				<span class="spinner"></span>
-				Generating...
+				{t('page.campaigns.generating')}
 			{:else}
 				<span class="material-symbols-outlined" style="font-size:17px;">auto_awesome</span>
-				Generate Brief
+				{t('page.campaigns.generate')}
 			{/if}
 		</button>
 	</div>
@@ -537,7 +539,7 @@
 </div>
 
 {#if suggestions.length}
-	<h2 class="section-label">Suggestions based on Business Profile</h2>
+	<h2 class="section-label">{t('page.campaigns.suggestions')}</h2>
 	<div class="sug-grid">
 		{#each suggestions as sug, idx (sug.title + idx)}
 			<button
