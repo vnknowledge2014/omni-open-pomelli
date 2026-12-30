@@ -137,6 +137,23 @@ jobs:
         working-directory: pomelli-gap
         run: cargo clippy --all-targets -- -D warnings
 
+      - name: Setup pnpm for SPA build
+        if: steps.access.outputs.can_build == 'true'
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js for SPA build
+        if: steps.access.outputs.can_build == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Build static SPA for GAP integration test
+        if: steps.access.outputs.can_build == 'true'
+        run: pnpm install --frozen-lockfile && pnpm build
+
       - name: Run GAP integration tests
         if: steps.access.outputs.can_build == 'true'
         working-directory: pomelli-gap
