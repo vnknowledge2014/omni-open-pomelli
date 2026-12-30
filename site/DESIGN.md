@@ -1,48 +1,40 @@
-# Omni Open Pomelli Design System
+# DESIGN.md — Omni Open Pomelli
 
 ## Overview
-- Archetype: Printed annual (`editorial-report`, seed `1360867657`).
-- Tone: Calm white ground paired with solid poster blocks (`#2436ff`, `#ff3b1f`, `#0a0a0a`).
-- Anchor: Real Google Pomelli parity screenshots and studio photography.
+Obsidian cinema showcase for Omni Open Pomelli: a 1:1 open-source rebuild of Google Labs Pomelli in native Rust on GraphProtocol (GAP v2.2.0), pairing a 26s launch keynote film and 40s feature walkthrough with live 1:1 parity proof.
 
 ## Colors
-- Light: canvas `#ffffff`, surface `#f3f3f3`, ink `#0a0a0a`, ink-2 `#555555`, accent `#2436ff`, ok `#0f6b3d`, warn `#8a4b00`
-- Dark: canvas `#0a0a0a`, surface `#151517`, ink `#f5f5f5`, ink-2 `#c4c4c4`, accent `#6e85ff`, ok `#34d399`, warn `#f08a59`
-- Poster fields: red `#ff3b1f` (ink `#0a0a0a`), navy `#050a5c` (ink `#ffffff`).
+- Light: canvas `#ffffff`, surface `#f3f3f3`, ink `#0a0d14`, muted `#525a6a`, accent `#1d4ed8`, accent-ink `#ffffff`
+- Dark: canvas `#0a0d14`, surface `#131824`, ink `#e9edf3`, muted `#939db0`, accent `#5a9bfc`, accent-ink `#0a0d14`
+
+All text pairs exceed 6.2:1 contrast against their backgrounds (WCAG AA/AAA).
 
 ## Typography
-- Display & body: `Switzer` (`400`, `500`, `600`, `display=swap`), sans fallback.
-- Scale: `13px` small, `17px` body, `22px` lead, `48px` section head, `clamp(52px,6.2vw,96px)` display.
-- Tracking: `-0.04em` display (`0.95` leading); `-0.005em` body (`1.5` leading, `45–70ch`).
-- Monospace: strictly `<code>`/`<pre>` and tabular telemetry.
+- Display & Body: `TikTok Sans` (`wdth` 75..150, weights 400..800).
+- Code only: `ui-monospace`, SFMono-Regular, Menlo, Consolas.
+- Scale (5 steps): `14px` small, `18px` body, `24px` lead, `36px` head, `clamp(44px, 5.6vw, 80px)` display.
 
 ## Layout
-- 4px base grid; fixed `42%` vertical axis on desktop (`>=960px`).
-- Outer margins: `48px` desktop, `24px` tablet, `20px` mobile.
-- Breakpoints: `1440px`, `768px`, `390px` (collapses axis to left edge, zero overflow).
-- Tap targets: `>=44px` height on all interactive controls.
+- Full-bleed `#0a0d14` cinema ground across hero, demo, exhibit, parity, architecture, features, proof, and FAQ; single `#5a9bfc` launch CTA band.
+- Equal outer margins (`48px` desktop, `24px` tablet, `20px` mobile); max prose measure `58ch`.
 
-## Elevation & Depth
-- Flat tonal steps (`#ffffff` / `#f3f3f3` / `#0a0a0a` / `#151517`).
-- Zero resting shadows, glows, gradients, or backdrop blur.
-- Hairlines only inside `<table>`, inputs, and `data-ui` frames.
+## Elevation
+- Strictly flat tone shifts (`#0a0d14`, `#131824`, `#1a2132`). Zero resting box shadows, zero blur glass, zero 1px hairline boxes outside `[data-ui]`.
 
 ## Shapes
-- Sharp editorial corners: `0px` buttons, bands, mosaics, poster tiles.
-- Diagram nodes: `4px` radius (`r=8` orthogonal connector elbows).
+- Sharp `0px` square geometry on buttons, tabs, frames, and controls; minimum `44px` tap target everywhere.
+- Focus ring: `3px solid #5a9bfc`, offset `3px` (`#0a0d14` inside CTA band).
 
 ## Components
-- Plain nav: wordmark left, 4 axis links, locale switcher, one `#2436ff` CTA.
-- Interactive 1:1 parity slider (`data-ui`), orthogonal GAP SVG, proportional timing bar.
-- Borderless semantic proof table; full-bleed FAQ bands (always visible).
+- Sticky 64px top rail with 4 links, `EN/VI/CN/JP` switcher, and single primary CTA.
+- Hero keynote `<video>` (eager poster, Sound/Pause controls) and lazy demo `<video>` with 5-chapter seek bar.
+- Pinned studio exhibit (`Stage.scene`), 1:1 parity slider, Call & Response column, orthogonal GAP v2.2.0 SVG, Studio Composer panel with margin notes, open FAQ table, and interactive launch configurator.
 
-## Motion & Game-Feel
-- Compositor-only `transform` and `opacity`; hero masked line reveal (900ms).
-- Scroll entrances trigger once; mosaic drift has WCAG Pause/Resume button.
-- Full static fallback under `prefers-reduced-motion: reduce`.
+## Motion
+- `prefers-reduced-motion` pauses autoplay video and switches pinned scenes to static `.is-rest` layout.
+- Scroll reveals and GSAP exhibit animate `transform` and `opacity` only.
 
 ## Do's and Don'ts
-- Do cap headlines at `<=2` lines across all widths.
-- Do use `1.75px` `currentColor` inline SVGs only (zero OS emoji).
-- Don't use eyebrow chips, `01/02/03` labels, gradients, or fake metrics.
-- Don't use monospace as blanket body copy.
+- Do keep every heading within 2 lines at `1440`, `768`, and `390` px.
+- Do ship VTT captions on every video and `<title>`/`<desc>` on every SVG.
+- Don't use gradients, UI emojis, eyebrow pills, `01/02/03` counters, or monospace outside code blocks.

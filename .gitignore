@@ -22,3 +22,8 @@ data/*.db-shm
 .DS_Store
 *.log
 rea-evidence/*-stderr.log
+
+# Video render scratch & hyperframes cache
+video-studio/out/
+video-studio/.hyperframes/
+video-studio/index.html

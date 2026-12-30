@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Omni Open Pomelli — Live Feature Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=TikTok+Sans:wdth,wght@75..150,400..800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background: #0a0d14;
+      color: #e9edf3;
+      font-family: "TikTok Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    #root {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background: #0a0d14;
+    }
+    .screen-layer {
+      position: absolute;
+      inset: 0;
+      width: 1280px;
+      height: 720px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0a0d14;
+      opacity: 0;
+      visibility: hidden;
+      transform-origin: center center;
+      will-change: transform, opacity;
+    }
+    .stage-frame {
+      position: relative;
+      width: 1152px;
+      height: 720px;
+      overflow: hidden;
+      background: #101319;
+    }
+    .stage-frame img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+    #camera {
+      position: absolute;
+      inset: 0;
+      width: 1280px;
+      height: 720px;
+      transform-origin: 50% 50%;
+      will-change: transform;
+    }
+    .chapter-bar {
+      position: absolute;
+      top: 22px;
+      left: 24px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 18px;
+      background: rgba(10, 13, 20, 0.92);
+      border-left: 3px solid #5a9bfc;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: #f3f6fb;
+    }
+    .chapter-time {
+      font-size: 19px;
+      font-weight: 500;
+      color: #5a9bfc;
+      font-variant-numeric: tabular-nums;
+    }
+    .film-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+      background: rgba(233, 237, 243, 0.14);
+      z-index: 45;
+    }
+    .film-progress-fill {
+      width: 100%;
+      height: 100%;
+      background: #5a9bfc;
+      transform-origin: left center;
+    }
+    .demo-caption {
+      position: absolute;
+      left: 50%;
+      bottom: 24px;
+      width: 880px;
+      margin-left: -440px;
+      text-align: center;
+      z-index: 40;
+      padding: 10px 22px;
+      background: rgba(10, 13, 20, 0.92);
+      color: #e9edf3;
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      border-bottom: 2px solid #5a9bfc;
+    }
+    /* Sub-pixel transform-only cursor & ripple (no CSS transform conflict) */
+    #cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 68px;
+      height: 68px;
+      z-index: 60;
+      pointer-events: none;
+      transform-origin: 21% 14%;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
+      will-change: transform;
+    }
+    #ripple {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 56px;
+      height: 56px;
+      margin-left: -28px;
+      margin-top: -28px;
+      border-radius: 999px;
+      border: 3px solid #5a9bfc;
+      z-index: 55;
+      pointer-events: none;
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="root" data-width="1280" data-height="720" data-fps="30">
+    <audio id="demo-audio" src="audio/demo-score.wav" data-start="0" data-duration="40" data-volume="0.9"></audio>
+
+    <div id="camera">
+      <!-- Ch 1: 0.0 - 8.0s -->
+      <div id="ch1" class="screen-layer"><div class="stage-frame"><img src="assets/04-bdna.png" alt="Brand DNA & Rust WASM"></div></div>
+      <!-- Ch 2: 8.0 - 16.0s -->
+      <div id="ch2a" class="screen-layer"><div class="stage-frame"><img src="assets/campaigns-single-row.png" alt="Campaigns single-row composer"></div></div>
+      <div id="ch2b" class="screen-layer"><div class="stage-frame"><img src="assets/campaigns-badges.png" alt="Calibrated System-1 badges"></div></div>
+      <!-- Ch 3: 16.0 - 24.0s -->
+      <div id="ch3a" class="screen-layer"><div class="stage-frame"><img src="assets/02-photoshoot.png" alt="Photoshoot 43 templates"></div></div>
+      <div id="ch3b" class="screen-layer"><div class="stage-frame"><img src="assets/03-video.png" alt="Promo Video 4 modes"></div></div>
+      <!-- Ch 4: 24.0 - 32.0s -->
+      <div id="ch4a" class="screen-layer"><div class="stage-frame"><img src="assets/05-growth.png" alt="Growth SEO & Compliance"></div></div>
+      <div id="ch4b" class="screen-layer"><div class="stage-frame"><img src="assets/06-agent-agui.png" alt="Live AG-UI v1.0 SSE Agent"></div></div>
+      <!-- Ch 5: 32.0 - 40.0s -->
+      <div id="ch5a" class="screen-layer"><div class="stage-frame"><img src="assets/01-vi-campaigns.png" alt="Vietnamese localization"></div></div>
+      <div id="ch5b" class="screen-layer"><div class="stage-frame"><img src="assets/04-spotlight-tour.png" alt="Spotlight Tour"></div></div>
+      <div id="ch5c" class="screen-layer"><div class="stage-frame"><img src="assets/05-e2e-10-stages-done.png" alt="10/10 Live E2E Lab"></div></div>
+      <div id="ch5d" class="screen-layer"><div class="stage-frame"><img src="assets/07-gap-native-tab.png" alt="GAP v2.2.0 Native Receipts"></div></div>
+    </div>
+
+    <div id="ripple"></div>
+
+    <svg id="cursor" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 3.3 L5 19.6 L9.4 15.2 L12.8 21.6 L15.5 20.1 L12.1 13.8 L18.2 13.8 Z"
+            fill="#ffffff" stroke="#0a0d14" stroke-width="1.4" stroke-linejoin="round"></path>
+    </svg>
+
+    <div id="cap-ch1" class="chapter-bar" style="opacity:1;"><span class="chapter-time">0:00</span><span>Brand DNA &amp; Rust WASM</span></div>
+    <div id="cap-ch2" class="chapter-bar" style="opacity:0;"><span class="chapter-time">0:08</span><span>Campaigns Studio</span></div>
+    <div id="cap-ch3" class="chapter-bar" style="opacity:0;"><span class="chapter-time">0:16</span><span>Photoshoot 43 &amp; Promo Video</span></div>
+    <div id="cap-ch4" class="chapter-bar" style="opacity:0;"><span class="chapter-time">0:24</span><span>Growth / SEO &amp; AG-UI Stream</span></div>
+    <div id="cap-ch5" class="chapter-bar" style="opacity:0;"><span class="chapter-time">0:32</span><span>4 Locales, Tour &amp; 10/10 E2E Lab</span></div>
+
+    <div id="sub-1" class="demo-caption" style="opacity:1;">WASM contrast &amp; CMYK specs + calibrated System-1 Brand Audit</div>
+    <div id="sub-2" class="demo-caption" style="opacity:0;">Single-row composer routes through gemma4:31b-cloud &amp; laya S1</div>
+    <div id="sub-3" class="demo-caption" style="opacity:0;">Guided 6-of-43 photoshoot templates &amp; 4 video export modes</div>
+    <div id="sub-4" class="demo-caption" style="opacity:0;">JSON-LD SEO, 21-rule ad compliance &amp; live AG-UI v1.0 SSE drawer</div>
+    <div id="sub-5" class="demo-caption" style="opacity:0;">EN / VI / CN / JP, Shift+? Spotlight Tour &amp; BLAKE3 GAP receipts</div>
+
+    <div class="film-progress-track"><div id="prog" class="film-progress-fill"></div></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    const pt = (xPct, yPct) => ({
+      x: Math.round(64 + (xPct / 100) * 1152),
+      y: Math.round((yPct / 100) * 720)
+    });
+    const moveCursorTo = (xPct, yPct, start, dur = 0.72) => {
+      const p = pt(xPct, yPct);
+      tl.to("#cursor", { x: p.x - 14, y: p.y - 9, duration: dur, ease: "power3.out" }, start);
+    };
+    const clickAt = (xPct, yPct, t) => {
+      const p = pt(xPct, yPct);
+      tl.to("#cursor", { scale: 0.82, duration: 0.08, ease: "power2.in" }, t);
+      tl.to("#cursor", { scale: 1.0, duration: 0.16, ease: "expo.out" }, t + 0.08);
+      tl.fromTo("#ripple", { x: p.x, y: p.y, scale: 0.3, opacity: 0.95 }, { x: p.x, y: p.y, scale: 1.85, opacity: 0, duration: 0.48, ease: "expo.out", immediateRender: false }, t);
+    };
+    const camZoom = (scale, x, y, t, dur = 0.85) => {
+      tl.to("#camera", { scale, x, y, duration: dur, ease: "expo.out" }, t);
+    };
+    const show = (sel, t) => tl.set(sel, { autoAlpha: 1 }, t);
+    const hide = (sel, t) => tl.set(sel, { autoAlpha: 0 }, t);
+    const swapBadge = (from, to, t) => {
+      tl.set(from, { opacity: 0 }, t);
+      tl.set(to, { opacity: 1 }, t);
+    };
+
+    tl.set("#cursor", { x: 760, y: 820, scale: 1 }, 0);
+    tl.fromTo("#prog", { scaleX: 0 }, { scaleX: 1, duration: 40, ease: "none" }, 0);
+
+    // ===== CH 1: 0.0 - 8.0s Brand DNA & Rust WASM =====
+    show("#ch1", 0);
+    tl.fromTo("#cursor", { x: 760, y: 820 }, { x: pt(72.4, 47.8).x - 14, y: pt(72.4, 47.8).y - 9, duration: 0.9, ease: "power3.out", immediateRender: false }, 1.15);
+    clickAt(72.4, 47.8, 2.1);
+    camZoom(1.42, -210, 20, 2.18, 0.75);
+    moveCursorTo(55.8, 95.5, 3.65, 0.85);
+    clickAt(55.8, 95.5, 4.6);
+    camZoom(1.0, 0, 0, 5.9, 0.8);
+    hide("#ch1", 8.0);
+
+    // ===== CH 2: 8.0 - 16.0s Campaigns Studio =====
+    show("#ch2a", 8.0);
+    swapBadge("#cap-ch1", "#cap-ch2", 8.0);
+    swapBadge("#sub-1", "#sub-2", 8.0);
+    moveCursorTo(74.0, 36.2, 9.25, 0.82);
+    clickAt(74.0, 36.2, 10.2);
+    camZoom(1.36, -180, 90, 10.25, 0.7);
+    hide("#ch2a", 11.4);
+    show("#ch2b", 11.4);
+    camZoom(1.0, 0, 0, 11.4, 0.55);
+    moveCursorTo(89.8, 24.8, 12.05, 0.75);
+    clickAt(89.8, 24.8, 12.9);
+    camZoom(1.52, -310, 145, 12.95, 0.75);
+    camZoom(1.0, 0, 0, 15.1, 0.65);
+    hide("#ch2b", 16.0);
+
+    // ===== CH 3: 16.0 - 24.0s Photoshoot 43 & Promo Video =====
+    show("#ch3a", 16.0);
+    swapBadge("#cap-ch2", "#cap-ch3", 16.0);
+    swapBadge("#sub-2", "#sub-3", 16.0);
+    moveCursorTo(24.5, 44.5, 17.15, 0.8);
+    clickAt(24.5, 44.5, 18.1);
+    camZoom(1.38, 175, 40, 18.15, 0.7);
+    hide("#ch3a", 19.6);
+    show("#ch3b", 19.6);
+    camZoom(1.0, 0, 0, 19.6, 0.55);
+    moveCursorTo(62.1, 50.4, 20.35, 0.75);
+    clickAt(62.1, 50.4, 21.2);
+    camZoom(1.4, -120, 0, 21.25, 0.75);
+    camZoom(1.0, 0, 0, 23.2, 0.6);
+    hide("#ch3b", 24.0);
+
+    // ===== CH 4: 24.0 - 32.0s Growth/SEO & AG-UI Streaming =====
+    show("#ch4a", 24.0);
+    swapBadge("#cap-ch3", "#cap-ch4", 24.0);
+    swapBadge("#sub-3", "#sub-4", 24.0);
+    moveCursorTo(44.7, 43.8, 25.15, 0.8);
+    clickAt(44.7, 43.8, 26.1);
+    camZoom(1.38, 30, 50, 26.15, 0.7);
+    hide("#ch4a", 27.6);
+    show("#ch4b", 27.6);
+    camZoom(1.0, 0, 0, 27.6, 0.55);
+    moveCursorTo(83.3, 86.2, 28.15, 0.75);
+    clickAt(83.3, 86.2, 29.0);
+    camZoom(1.46, -290, -140, 29.05, 0.75);
+    camZoom(1.0, 0, 0, 31.2, 0.6);
+    hide("#ch4b", 32.0);
+
+    // ===== CH 5: 32.0 - 40.0s 4 Locales, Spotlight Tour & 10/10 E2E Lab =====
+    show("#ch5a", 32.0);
+    swapBadge("#cap-ch4", "#cap-ch5", 32.0);
+    swapBadge("#sub-4", "#sub-5", 32.0);
+    moveCursorTo(74.0, 36.2, 32.5, 0.75);
+    clickAt(74.0, 36.2, 33.4);
+    hide("#ch5a", 34.0);
+    show("#ch5b", 34.0);
+    moveCursorTo(60.5, 78.2, 34.55, 0.7);
+    clickAt(60.5, 78.2, 35.4);
+    hide("#ch5b", 36.0);
+    show("#ch5c", 36.0);
+    moveCursorTo(75.5, 51.8, 36.75, 0.7);
+    clickAt(75.5, 51.8, 37.6);
+    hide("#ch5c", 38.0);
+    show("#ch5d", 38.0);
+    tl.to("#cursor", { x: 1320, y: 820, duration: 0.7, ease: "power3.in" }, 38.3);
+    camZoom(1.05, 0, 0, 38.0, 1.9);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["root"] = tl;
+  </script>
+</body>
+</html>

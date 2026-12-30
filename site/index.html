@@ -3,32 +3,37 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="color-scheme" content="light dark">
-	<title>Omni Open Pomelli — Native Rust &amp; GraphProtocol Brand Studio</title>
-	<meta name="description" content="1:1 open-source rebuild of Google Labs Pomelli running natively in Rust on GraphProtocol (GAP v2.2.0), with Svelte 5 SPA, Rust WASM, 15 AI providers, System-1 laya router, 43 photoshoot styles, Growth/SEO suite, offline Whisper STT, and EN/VI/CN/JP.">
+	<meta name="color-scheme" content="dark light">
+	<title>Omni Open Pomelli: Native Rust &amp; GraphProtocol Brand Studio</title>
+	<meta name="description" content="Apple-grade showcase of Omni Open Pomelli: 1:1 open-source rebuild of Google Labs Pomelli in native Rust on GraphProtocol (GAP v2.2.0), with Svelte 5 SPA, Rust WASM, 15 AI providers, 43 photoshoot templates, Growth/SEO suite, offline Whisper STT, and EN/VI/CN/JP.">
 	<meta property="og:type" content="website">
-	<meta property="og:title" content="Omni Open Pomelli">
-	<meta property="og:description" content="1:1 open-source Google Labs Pomelli rebuilt natively in Rust on GraphProtocol GAP v2.2.0.">
-	<meta property="og:image" content="https://vnknowledge2014.github.io/omni-open-pomelli/images/mosaic-desktop.jpg">
+	<meta property="og:title" content="Omni Open Pomelli: Native Rust Brand Studio">
+	<meta property="og:description" content="Watch the 26s launch keynote and 40s live feature walkthrough of Google Labs Pomelli rebuilt natively in Rust on GAP v2.2.0.">
+	<meta property="og:image" content="https://vnknowledge2014.github.io/omni-open-pomelli/media/pomelli-keynote-poster.jpg">
 	<meta property="og:url" content="https://vnknowledge2014.github.io/omni-open-pomelli/">
 	<meta name="twitter:card" content="summary_large_image">
 	<link rel="icon" type="image/svg+xml" href="./favicon.svg">
-	<link rel="preconnect" href="https://api.fontshare.com">
-	<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-	<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet">
+	<link rel="preload" as="image" href="./media/pomelli-keynote-poster.jpg" fetchpriority="high">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=TikTok+Sans:wdth,wght@75..150,400..800&display=swap" rel="stylesheet">
+	<script>document.documentElement.classList.add('js');</script>
+	<link rel="stylesheet" href="./scenes/stage.css">
+	<link rel="stylesheet" href="./scenes/exhibit.css">
 	<link rel="stylesheet" href="./styles.css">
 </head>
 <body>
 	<a href="#main-content" class="skip-link" data-i18n="skip">Skip to content</a>
 
+	<!-- Slim Sticky Top Rail -->
 	<header class="site-header">
 		<div class="header-inner">
 			<a href="#top" class="wordmark">Omni Open Pomelli</a>
 
 			<nav class="primary-nav" aria-label="Primary">
+				<a href="#demo" data-i18n="nav.demo">Demo</a>
 				<a href="#parity" data-i18n="nav.parity">Parity</a>
 				<a href="#architecture" data-i18n="nav.architecture">Architecture</a>
-				<a href="#proof" data-i18n="nav.proof">Benchmarks</a>
 				<a href="#faq" data-i18n="nav.faq">FAQ</a>
 			</nav>
 
@@ -39,109 +44,138 @@
 					<button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">CN</button>
 					<button type="button" class="lang-btn" data-lang="ja" aria-pressed="false">JP</button>
 				</div>
-				<a
-					class="btn-accent header-cta"
-					href="https://github.com/vnknowledge2014/omni-open-pomelli/releases/tag/v0.2.0"
-					data-i18n="nav.get"
-				>Get v0.2.0</a>
+				<a class="btn-accent header-cta" href="https://github.com/vnknowledge2014/omni-open-pomelli/releases/tag/v0.2.0" data-i18n="nav.get">Get v0.2.0</a>
 			</div>
 		</div>
 	</header>
 
 	<main id="main-content">
-		<!-- HERO: Void, then statement on 42% vertical axis -->
-		<section id="top" class="hero">
-			<div class="hero-void" aria-hidden="true"></div>
-			<div class="hero-bottom axis-grid">
-				<div class="hero-side">
-					<p class="hero-deck" data-i18n="hero.deck">
-						Google Labs Pomelli rebuilt natively in Rust on GraphProtocol. Zero Node runtime, 15 AI providers, offline Whisper dictation, and local-first SQLite.
-					</p>
-					<div class="hero-actions">
-						<a
-							class="btn-accent"
-							href="https://github.com/vnknowledge2014/omni-open-pomelli/releases/tag/v0.2.0"
-							data-i18n="hero.cta"
-						>Download v0.2.0</a>
-						<a class="hero-link" href="#parity" data-i18n="hero.secondary">Compare 1:1 parity</a>
+		<!-- HERO: Full-bleed Apple Launch Keynote Film (above the fold, eager poster) -->
+		<section id="top" class="hero-cinema" aria-label="Product launch keynote film">
+			<video
+				id="keynote-video"
+				class="hero-video"
+				muted
+				loop
+				playsinline
+				preload="none"
+				width="1280"
+				height="720"
+				poster="./media/pomelli-keynote-poster.jpg"
+			>
+				<source src="./media/pomelli-keynote.webm" type="video/webm">
+				<source src="./media/pomelli-keynote.mp4" type="video/mp4">
+				<track src="./media/pomelli-keynote-en.vtt" kind="captions" srclang="en" label="English">
+			</video>
+
+			<div class="hero-overlay">
+				<div class="hero-band">
+					<div class="hero-copy">
+						<h1 class="hero-title">
+							<span class="line-mask"><span class="line-inner" data-i18n="hero.line1">Brand studio,</span></span>
+							<span class="line-mask"><span class="line-inner" data-i18n="hero.line2">rebuilt in Rust.</span></span>
+						</h1>
+						<p class="hero-deck" data-i18n="hero.deck">
+							Google Labs Pomelli running natively on GraphProtocol GAP v2.2.0. Zero Node runtime, 15 AI providers, offline Whisper STT, and local SQLite.
+						</p>
+					</div>
+
+					<div class="hero-controls" data-ui="cinema-controls">
+						<button type="button" class="ctrl-btn" id="keynote-sound" aria-pressed="false" data-i18n="hero.soundOn">Sound On</button>
+						<button type="button" class="ctrl-btn" id="keynote-play" aria-pressed="false" data-i18n="hero.pause">Pause Film</button>
+						<a class="btn-accent" href="#demo" data-i18n="hero.watchDemo">Watch Demo</a>
 					</div>
 				</div>
-				<h1 class="hero-title axis-main">
-					<span class="line-mask"><span class="line-inner" data-i18n="hero.line1">Brand studio,</span></span>
-					<span class="line-mask"><span class="line-inner" data-i18n="hero.line2">rebuilt in Rust.</span></span>
-				</h1>
 			</div>
 		</section>
 
-		<!-- SECTION 1: SHOWCASE — One image across tiles + 1:1 Visual Parity Slider -->
-		<section id="parity" class="showcase-section">
-			<div class="mosaic-wrap">
-				<div class="mosaic-board" id="mosaic-board" aria-label="Editorial studio matcha pour mosaic">
-					<!-- Row 1 -->
-					<div class="tile tile-photo" style="--col:0;--row:0;" data-reveal></div>
-					<div class="tile tile-color tile-blue tile-heading" data-reveal>
-						<h2 class="mosaic-h2" data-i18n="mosaic.heading">Every surface verified</h2>
-					</div>
-					<div class="tile tile-photo" style="--col:2;--row:0;" data-reveal></div>
-					<div class="tile tile-photo" style="--col:3;--row:0;" data-reveal></div>
-					<div class="tile tile-color tile-red" data-reveal>
-						<p class="mosaic-fact" data-i18n="mosaic.fact1">54 typed GAP operations</p>
-					</div>
-					<div class="tile tile-photo" style="--col:5;--row:0;" data-reveal></div>
-					<!-- Row 2 -->
-					<div class="tile tile-photo" style="--col:0;--row:1;" data-reveal></div>
-					<div class="tile tile-photo" style="--col:1;--row:1;" data-reveal></div>
-					<div class="tile tile-photo" style="--col:2;--row:1;" data-reveal></div>
-					<div class="tile tile-color tile-black" data-reveal>
-						<p class="mosaic-fact" data-i18n="mosaic.fact2">43 photoshoot templates</p>
-					</div>
-					<div class="tile tile-photo" style="--col:4;--row:1;" data-reveal></div>
-					<div class="tile tile-photo" style="--col:5;--row:1;" data-reveal></div>
-					<!-- Row 3 -->
-					<div class="tile tile-color tile-navy" data-reveal>
-						<p class="mosaic-fact" data-i18n="mosaic.fact3">15 AI providers &amp; gateways</p>
-					</div>
-					<div class="tile tile-photo" style="--col:1;--row:2;" data-reveal></div>
-					<div class="tile tile-photo" style="--col:2;--row:2;" data-reveal></div>
-					<div class="tile tile-photo" style="--col:3;--row:2;" data-reveal></div>
-					<div class="tile tile-photo" style="--col:4;--row:2;" data-reveal></div>
-					<div class="tile tile-photo" style="--col:5;--row:2;" data-reveal></div>
-					<!-- Row 4 -->
-					<div class="tile tile-photo" style="--col:0;--row:3;" data-reveal></div>
-					<div class="tile tile-photo" style="--col:1;--row:3;" data-reveal></div>
-					<div class="tile tile-photo" style="--col:2;--row:3;" data-reveal></div>
-					<div class="tile tile-photo" style="--col:3;--row:3;" data-reveal></div>
-					<div class="tile tile-color tile-blue tile-cta" data-reveal>
-						<a href="#parity-lab" class="mosaic-action" data-i18n="mosaic.action">Inspect 1:1 parity</a>
-					</div>
-					<div class="tile tile-photo" style="--col:5;--row:3;" data-reveal></div>
+		<!-- SECTION 1: REAL FEATURE DEMO CINEMA (below the fold, lazy video + 5 chapters) -->
+		<section id="demo" class="section-block demo-section">
+			<div class="container">
+				<div class="section-head-row" data-reveal>
+					<h2 class="section-display" data-i18n="demo.heading">See every studio live.</h2>
+					<p class="section-lead" data-i18n="demo.lead">
+						Forty seconds of real captured screens with oversized cursor choreography, live audio cues, and zero mockups.
+					</p>
 				</div>
-				<div class="mosaic-control-bar">
-					<span class="mosaic-credit" data-i18n="mosaic.credit">Studio photography generated for Solstice Matcha Bar inside Pomelli Open.</span>
-					<button type="button" class="btn-surface motion-toggle" id="motion-toggle" data-i18n="mosaic.pause">Pause motion</button>
+
+				<div class="demo-cinema-wrap" data-reveal>
+					<video
+						id="demo-video"
+						class="demo-video"
+						controls
+						loading="lazy"
+						preload="none"
+						width="1280"
+						height="720"
+						poster="./media/pomelli-demo-poster.jpg"
+					>
+						<source src="./media/pomelli-demo.webm" type="video/webm">
+						<source src="./media/pomelli-demo.mp4" type="video/mp4">
+						<track src="./media/pomelli-demo-en.vtt" kind="captions" srclang="en" label="English">
+					</video>
+				</div>
+
+				<div class="chapter-strip" data-ui="demo-chapters" role="group" aria-label="Feature demo chapters">
+					<button type="button" class="chapter-btn active" data-time="0" aria-pressed="true">
+						<span class="ch-time">0:00</span>
+						<span data-i18n="demo.ch1">Brand DNA &amp; WASM</span>
+					</button>
+					<button type="button" class="chapter-btn" data-time="8" aria-pressed="false">
+						<span class="ch-time">0:08</span>
+						<span data-i18n="demo.ch2">Campaigns Studio</span>
+					</button>
+					<button type="button" class="chapter-btn" data-time="16" aria-pressed="false">
+						<span class="ch-time">0:16</span>
+						<span data-i18n="demo.ch3">Photoshoot &amp; Video</span>
+					</button>
+					<button type="button" class="chapter-btn" data-time="24" aria-pressed="false">
+						<span class="ch-time">0:24</span>
+						<span data-i18n="demo.ch4">Growth &amp; AG-UI</span>
+					</button>
+					<button type="button" class="chapter-btn" data-time="32" aria-pressed="false">
+						<span class="ch-time">0:32</span>
+						<span data-i18n="demo.ch5">Locales &amp; E2E Lab</span>
+					</button>
 				</div>
 			</div>
+		</section>
 
-			<!-- Live Interactive 1:1 Visual Parity Slider -->
-			<div id="parity-lab" class="parity-lab axis-grid" data-ui="parity-slider" data-reveal>
-				<div class="parity-side">
-					<h2 class="section-sub-head" data-i18n="parity.title">Side-by-side proof</h2>
-					<p class="body-copy" data-i18n="parity.desc">
-						Drag the handle to compare captured Google Labs Pomelli screens directly against our native Rust and Svelte 5 rebuild.
-					</p>
-					<div class="parity-tabs" role="tablist" aria-label="Screens to compare">
-						<button type="button" role="tab" class="parity-tab active" aria-selected="true" data-screen="campaigns" data-i18n="parity.tabCampaigns">Campaigns</button>
-						<button type="button" role="tab" class="parity-tab" aria-selected="false" data-screen="bdna" data-i18n="parity.tabBdna">Brand DNA</button>
-						<button type="button" role="tab" class="parity-tab" aria-selected="false" data-screen="photoshoot-landing" data-i18n="parity.tabPhotoshoot">Photoshoot</button>
-						<button type="button" role="tab" class="parity-tab" aria-selected="false" data-screen="video" data-i18n="parity.tabVideo">Promo Video</button>
-						<button type="button" role="tab" class="parity-tab" aria-selected="false" data-screen="website" data-i18n="parity.tabWebsite">Websites</button>
+		<!-- SECTION 2: PINNED STUDIO EXHIBIT (GSAP Stage.scene: One frame, three distances) -->
+		<section id="exhibit" class="scene" data-scene="exhibit" data-options='{"hold": 2}' aria-label="Studio craft close-up exhibit">
+			<div class="scene-stage exhibit-stage">
+				<h2 class="exhibit-half-top" data-i18n="exhibit.top">One studio,</h2>
+				<figure class="exhibit-frame">
+					<img src="./images/cafe-stillness.jpg" width="720" height="960" alt="Minimalist cedar wood matcha bar lit by morning light" loading="lazy">
+				</figure>
+				<p class="exhibit-caption" data-i18n="exhibit.cap">
+					Every layout, contrast spec, and photoshoot asset renders natively from one Rust core and local SQLite workspace.
+				</p>
+				<p class="exhibit-half-bottom" data-i18n="exhibit.bot">built in Rust.</p>
+			</div>
+		</section>
+
+		<!-- SECTION 3: 1:1 VISUAL PARITY SLIDER + STUDIO PLATES -->
+		<section id="parity" class="section-block parity-section">
+			<div class="container">
+				<div class="parity-grid" data-ui="parity-slider" data-reveal>
+					<div class="parity-side">
+						<h2 class="section-head" data-i18n="parity.title">Side-by-side proof</h2>
+						<p class="body-copy" data-i18n="parity.desc">
+							Drag the handle to compare captured Google Labs Pomelli screens directly against our native Rust and Svelte 5 rebuild.
+						</p>
+						<div class="parity-tabs" role="tablist" aria-label="Screens to compare">
+							<button type="button" role="tab" class="parity-tab active" aria-selected="true" data-screen="campaigns" data-i18n="parity.tabCampaigns">Campaigns</button>
+							<button type="button" role="tab" class="parity-tab" aria-selected="false" data-screen="bdna" data-i18n="parity.tabBdna">Brand DNA</button>
+							<button type="button" role="tab" class="parity-tab" aria-selected="false" data-screen="photoshoot-landing" data-i18n="parity.tabPhotoshoot">Photoshoot</button>
+							<button type="button" role="tab" class="parity-tab" aria-selected="false" data-screen="video" data-i18n="parity.tabVideo">Promo Video</button>
+							<button type="button" role="tab" class="parity-tab" aria-selected="false" data-screen="website" data-i18n="parity.tabWebsite">Websites</button>
+						</div>
+						<p class="parity-note" id="parity-note" aria-live="polite">
+							Campaigns: single-row prompt composer, 3 editorial suggestions, 4 layouts, and calibrated System-1 badges.
+						</p>
 					</div>
-					<p class="parity-note" id="parity-note" aria-live="polite">
-						Campaigns: single-row prompt composer, 3 editorial suggestions, 4 layouts, and calibrated System-1 badges.
-					</p>
-				</div>
 
-				<div class="parity-stage-wrap axis-main">
 					<div class="parity-frame" id="parity-frame" style="--split:50%;">
 						<img
 							id="parity-rebuilt"
@@ -166,60 +200,89 @@
 						<div class="parity-divider" aria-hidden="true"></div>
 						<span class="parity-tag parity-tag-left" data-i18n="parity.orig">Google Pomelli</span>
 						<span class="parity-tag parity-tag-right" data-i18n="parity.rebuilt">Omni Open Pomelli</span>
-						<label class="visually-hidden" for="parity-range" data-i18n="parity.sliderLabel">Compare original and rebuilt screenshots</label>
+						<label class="visually-hidden" for="parity-range">Compare original and rebuilt screenshots</label>
 						<input id="parity-range" class="parity-range" type="range" min="0" max="100" value="50">
 					</div>
 				</div>
-			</div>
 
-			<!-- Real Studio Outputs Row (guarantees >= 6 crisp raster images) -->
-			<div class="studio-strip" aria-label="Generated editorial photography samples">
-				<figure class="studio-fig" data-reveal>
-					<img src="./images/matcha-tin.jpg" width="720" height="960" alt="Minimal green matcha tin beside bamboo whisk on travertine plinth" loading="lazy">
-					<figcaption data-i18n="studio.cap1">Product Studio — Travertine &amp; Linen</figcaption>
-				</figure>
-				<figure class="studio-fig" data-reveal>
-					<img src="./images/cafe-stillness.jpg" width="720" height="960" alt="Quiet architectural cedar wood matcha bar interior in morning light" loading="lazy">
-					<figcaption data-i18n="studio.cap2">Editorial Space — Architectural Light</figcaption>
-				</figure>
-				<figure class="studio-fig" data-reveal>
-					<img src="./images/brand-gift-set.jpg" width="720" height="960" alt="Matcha gift box wrapped in sage ribbon next to ceramic bowls on linen" loading="lazy">
-					<figcaption data-i18n="studio.cap3">Campaign Asset — Seasonal Gift Set</figcaption>
-				</figure>
+				<div class="studio-strip" aria-label="Generated editorial studio photography">
+					<figure class="studio-fig" data-reveal>
+						<img src="./images/matcha-tin.jpg" width="720" height="960" alt="Green matcha tin beside bamboo whisk on travertine plinth" loading="lazy">
+						<figcaption data-i18n="studio.cap1">Product Studio: Travertine &amp; Linen</figcaption>
+					</figure>
+					<figure class="studio-fig" data-reveal>
+						<img src="./images/cafe-stillness.jpg" width="720" height="960" alt="Quiet architectural cedar wood matcha bar interior" loading="lazy">
+						<figcaption data-i18n="studio.cap2">Editorial Space: Architectural Light</figcaption>
+					</figure>
+					<figure class="studio-fig" data-reveal>
+						<img src="./images/brand-gift-set.jpg" width="720" height="960" alt="Matcha gift box wrapped in sage ribbon next to ceramic bowls" loading="lazy">
+						<figcaption data-i18n="studio.cap3">Campaign Asset: Seasonal Gift Set</figcaption>
+					</figure>
+				</div>
 			</div>
 		</section>
 
-		<!-- SECTION 2: HOW IT WORKS — Proportional 4-Stage Bar + Orthogonal GAP v2.2.0 SVG -->
-		<section id="architecture" class="arch-section">
-			<div class="section-pad">
-				<h2 class="display-section" data-reveal data-i18n="arch.heading">One binary, ten stages</h2>
+		<!-- SECTION 4: HOW IT WORKS — Call & Response + 48s Timing Bar + Dark Orthogonal GAP v2.2.0 SVG -->
+		<section id="architecture" class="section-block arch-section">
+			<div class="container">
+				<h2 class="section-display" data-reveal data-i18n="arch.heading">One binary, ten stages</h2>
 
+				<div class="call-response-list" data-reveal>
+					<article class="cr-item">
+						<p class="cr-lead" data-i18n="cr.1">First, launch the single native binary.</p>
+						<div class="cr-call" data-ui="cr-call-1">
+							<pre><code>./pomelli-gap serve --listen 127.0.0.1:4173 --web-dir ./build</code></pre>
+						</div>
+						<div class="cr-resp" data-ui="cr-resp-1">
+							<span>GAP v2.2.0 · 54 ops · 0 warnings · unix://~/.gap/run/pomelli.sock (0600)</span>
+						</div>
+					</article>
+
+					<article class="cr-item">
+						<p class="cr-lead" data-i18n="cr.2">Then route decisions with calibrated System-1.</p>
+						<div class="cr-call" data-ui="cr-call-2">
+							<pre><code>query { gap { decide(question: "brand_safe", model: "laya:322m-multilingual-bf16") } }</code></pre>
+						</div>
+						<div class="cr-resp" data-ui="cr-resp-2">
+							<span>choice: "safe" · confidence: 99.8% · latency: 237ms</span>
+						</div>
+					</article>
+
+					<article class="cr-item">
+						<p class="cr-lead" data-i18n="cr.3">Finally, verify ten live stages end-to-end.</p>
+						<div class="cr-resp cr-wide" data-ui="cr-resp-3">
+							<span>Brand DNA → Catalog SKU → Unslop Campaign → 6/43 Photoshoot → Video → Brand Book → Website → Growth SEO → AG-UI SSE → BLAKE3 Audit</span>
+						</div>
+					</article>
+				</div>
+
+				<!-- Proportional 48s timing bar -->
 				<div class="timing-bar" data-ui="timing-bar" role="group" aria-label="Measured 48-second end-to-end campaign timing">
-					<button type="button" class="stage-seg seg-blue" style="flex-grow:14;" data-stage="dna" aria-pressed="true">
+					<button type="button" class="stage-seg seg-accent" style="flex-grow:14;" data-stage="dna" aria-pressed="true">
 						<span class="seg-dur" data-i18n="arch.s1Dur">14 seconds</span>
 					</button>
-					<button type="button" class="stage-seg seg-red" style="flex-grow:13;" data-stage="studio" aria-pressed="false">
+					<button type="button" class="stage-seg seg-light" style="flex-grow:13;" data-stage="studio" aria-pressed="false">
 						<span class="seg-dur" data-i18n="arch.s2Dur">13 seconds</span>
 					</button>
-					<button type="button" class="stage-seg seg-black" style="flex-grow:16;" data-stage="publish" aria-pressed="false">
+					<button type="button" class="stage-seg seg-slate" style="flex-grow:16;" data-stage="publish" aria-pressed="false">
 						<span class="seg-dur" data-i18n="arch.s3Dur">16 seconds</span>
 					</button>
-					<button type="button" class="stage-seg seg-navy" style="flex-grow:5;" data-stage="verify" aria-pressed="false">
+					<button type="button" class="stage-seg seg-deep" style="flex-grow:5;" data-stage="verify" aria-pressed="false">
 						<span class="seg-dur" data-i18n="arch.s4Dur">5 seconds</span>
 					</button>
 				</div>
 				<div class="timing-captions">
-					<p><strong data-i18n="arch.s1Ord">First:</strong> <span data-i18n="arch.s1Cap">Brand DNA creation, WASM contrast specs, Catalog SKU, and calibrated System-1 audit.</span></p>
-					<p><strong data-i18n="arch.s2Ord">Second:</strong> <span data-i18n="arch.s2Cap">Unslop campaign brief, 6-of-43 photoshoot templates, and Promo Video storyboard.</span></p>
-					<p><strong data-i18n="arch.s3Ord">Third:</strong> <span data-i18n="arch.s3Cap">5-section Brand Book, versioned Website build, SEO/GEO JSON-LD injection, and compliance scan.</span></p>
-					<p><strong data-i18n="arch.s4Ord">Fourth:</strong> <span data-i18n="arch.s4Cap">AG-UI v1.0 SSE agent turn, Query.gap.decide, MCP tools, BLAKE3 audit, and JSON export.</span></p>
+					<p><strong>First:</strong> Brand DNA, WASM contrast specs, Catalog SKU, and System-1 audit.</p>
+					<p><strong>Second:</strong> Unslop campaign brief, 6-of-43 photoshoot templates, and video storyboard.</p>
+					<p><strong>Third:</strong> Brand Book publish, versioned Website, JSON-LD SEO, and compliance scan.</p>
+					<p><strong>Fourth:</strong> AG-UI v1.0 SSE turn, MCP tools, BLAKE3 audit, and JSON export.</p>
 				</div>
 				<p class="stage-readout" id="stage-readout" aria-live="polite">
 					Measured live on Kuroba Roastery sandbox: 13.8s brand initialization (createBusiness + Rust WASM + laya S1), 215ms SKU persistence.
 				</p>
 
-				<!-- Orthogonal 2D Architecture SVG (primer-diagrams 6 connector rules) -->
-				<div class="diagram-scroll" data-reveal>
+				<!-- Dark-room Orthogonal 2D Architecture SVG (primer-diagrams 6 connector rules) -->
+				<div class="diagram-wrap" data-reveal>
 					<svg
 						class="arch-svg"
 						viewBox="0 0 880 300"
@@ -229,86 +292,86 @@
 						aria-labelledby="gap-arch-title gap-arch-desc"
 					>
 						<title id="gap-arch-title">Omni Open Pomelli GAP v2.2.0 Architecture</title>
-						<desc id="gap-arch-desc">Orthogonal architecture diagram showing the Svelte 5 static SPA and WASM engine connecting to the single pomelli-gap Rust gateway, which enforces Cedar authorization and BLAKE3 auditing, persists to SQLite and a 0600 Unix domain socket, and routes to the local System-1 laya model, 15 AI providers, and offline Whisper STT.</desc>
+						<desc id="gap-arch-desc">Orthogonal architecture diagram showing the Svelte 5 static SPA and Rust WASM engine connecting to the single pomelli-gap Rust gateway, Cedar authorization and BLAKE3 audit chain, SQLite and 0600 Unix domain socket, System-1 laya router, 15 AI providers, and local Whisper STT.</desc>
 						<defs>
-							<marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-								<path d="M 1 1 L 9 5 L 1 9 z" fill="#0a0a0a"></path>
+							<marker id="arr-light" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+								<path d="M 1 1 L 9 5 L 1 9 z" fill="#e9edf3"></path>
 							</marker>
 						</defs>
 
-						<!-- Zone background -->
-						<rect x="0" y="0" width="880" height="300" fill="#f3f3f3"></rect>
+						<rect x="0" y="0" width="880" height="300" fill="#0a0d14"></rect>
 
-						<!-- Connectors (orthogonal only, r=8 elbows, zero overlap, never behind boxes) -->
-						<path d="M 200 150 L 280 150" fill="none" stroke="#0a0a0a" stroke-width="1.75" marker-end="url(#arr-ink)"></path>
-						<path d="M 388 104 L 388 80" fill="none" stroke="#0a0a0a" stroke-width="1.75" marker-end="url(#arr-ink)"></path>
-						<path d="M 388 196 L 388 220" fill="none" stroke="#0a0a0a" stroke-width="1.75" marker-end="url(#arr-ink)"></path>
-						<path d="M 492 126 L 532 126 Q 540 126 540 118 L 540 70 Q 540 62 548 62 L 596 62" fill="none" stroke="#0a0a0a" stroke-width="1.75" marker-end="url(#arr-ink)"></path>
-						<path d="M 492 150 L 596 150" fill="none" stroke="#0a0a0a" stroke-width="1.75" marker-end="url(#arr-ink)"></path>
-						<path d="M 492 174 L 532 174 Q 540 174 540 182 L 540 230 Q 540 238 548 238 L 596 238" fill="none" stroke="#0a0a0a" stroke-width="1.75" marker-end="url(#arr-ink)"></path>
+						<!-- Orthogonal connectors -->
+						<path d="M 200 150 L 280 150" fill="none" stroke="#e9edf3" stroke-width="1.75" marker-end="url(#arr-light)"></path>
+						<path d="M 388 104 L 388 80" fill="none" stroke="#e9edf3" stroke-width="1.75" marker-end="url(#arr-light)"></path>
+						<path d="M 388 196 L 388 220" fill="none" stroke="#e9edf3" stroke-width="1.75" marker-end="url(#arr-light)"></path>
+						<path d="M 492 126 L 532 126 Q 540 126 540 118 L 540 70 Q 540 62 548 62 L 596 62" fill="none" stroke="#e9edf3" stroke-width="1.75" marker-end="url(#arr-light)"></path>
+						<path d="M 492 150 L 596 150" fill="none" stroke="#e9edf3" stroke-width="1.75" marker-end="url(#arr-light)"></path>
+						<path d="M 492 174 L 532 174 Q 540 174 540 182 L 540 230 Q 540 238 548 238 L 596 238" fill="none" stroke="#e9edf3" stroke-width="1.75" marker-end="url(#arr-light)"></path>
 
-						<!-- Opaque label masks (paint-order before nodes, >= 8px gap from strokes) -->
-						<rect x="208" y="122" width="64" height="18" fill="#f3f3f3"></rect>
-						<text x="240" y="135" text-anchor="middle" fill="#0a0a0a" font-size="11" font-family="Switzer, sans-serif" font-weight="500">GAP-QL</text>
+						<!-- Opaque label masks -->
+						<rect x="208" y="122" width="64" height="18" fill="#0a0d14"></rect>
+						<text x="240" y="135" text-anchor="middle" fill="#e9edf3" font-size="11" font-family="TikTok Sans, sans-serif" font-weight="500">GAP-QL</text>
 
-						<rect x="398" y="82" width="64" height="18" fill="#f3f3f3"></rect>
-						<text x="430" y="95" text-anchor="middle" fill="#0a0a0a" font-size="11" font-family="Switzer, sans-serif" font-weight="500">INV-04</text>
+						<rect x="398" y="82" width="64" height="18" fill="#0a0d14"></rect>
+						<text x="430" y="95" text-anchor="middle" fill="#e9edf3" font-size="11" font-family="TikTok Sans, sans-serif" font-weight="500">INV-04</text>
 
-						<rect x="398" y="200" width="64" height="18" fill="#f3f3f3"></rect>
-						<text x="430" y="213" text-anchor="middle" fill="#0a0a0a" font-size="11" font-family="Switzer, sans-serif" font-weight="500">0600 IPC</text>
+						<rect x="398" y="200" width="64" height="18" fill="#0a0d14"></rect>
+						<text x="430" y="213" text-anchor="middle" fill="#e9edf3" font-size="11" font-family="TikTok Sans, sans-serif" font-weight="500">0600 IPC</text>
 
-						<rect x="546" y="34" width="44" height="18" fill="#f3f3f3"></rect>
-						<text x="568" y="47" text-anchor="middle" fill="#0a0a0a" font-size="11" font-family="Switzer, sans-serif" font-weight="500">decide</text>
+						<rect x="546" y="34" width="44" height="18" fill="#0a0d14"></rect>
+						<text x="568" y="47" text-anchor="middle" fill="#e9edf3" font-size="11" font-family="TikTok Sans, sans-serif" font-weight="500">decide</text>
 
-						<rect x="518" y="124" width="52" height="18" fill="#f3f3f3"></rect>
-						<text x="544" y="137" text-anchor="middle" fill="#0a0a0a" font-size="11" font-family="Switzer, sans-serif" font-weight="500">PQC TLS</text>
+						<rect x="518" y="124" width="52" height="18" fill="#0a0d14"></rect>
+						<text x="544" y="137" text-anchor="middle" fill="#e9edf3" font-size="11" font-family="TikTok Sans, sans-serif" font-weight="500">PQC TLS</text>
 
-						<rect x="546" y="248" width="44" height="18" fill="#f3f3f3"></rect>
-						<text x="568" y="261" text-anchor="middle" fill="#0a0a0a" font-size="11" font-family="Switzer, sans-serif" font-weight="500">local</text>
+						<rect x="546" y="248" width="44" height="18" fill="#0a0d14"></rect>
+						<text x="568" y="261" text-anchor="middle" fill="#e9edf3" font-size="11" font-family="TikTok Sans, sans-serif" font-weight="500">local</text>
 
-						<!-- 7 Interactive Nodes (1 focal accent #2436ff) -->
+						<!-- 7 Interactive Nodes (single focal #5a9bfc) -->
 						<g class="diag-node" data-node="spa" tabindex="0" role="button" aria-label="Svelte 5 static SPA and Rust WASM engine">
-							<rect x="24" y="112" width="176" height="76" rx="4" fill="#ffffff" stroke="#0a0a0a" stroke-width="1.5"></rect>
-							<text x="112" y="146" text-anchor="middle" fill="#0a0a0a" font-size="14" font-weight="600" font-family="Switzer, sans-serif">Svelte 5 SPA</text>
-							<text x="112" y="166" text-anchor="middle" fill="#555555" font-size="12" font-family="Switzer, sans-serif">Rust WASM + i18n</text>
+							<rect x="24" y="112" width="176" height="76" rx="4" fill="#131824" stroke="#e9edf3" stroke-width="1.5"></rect>
+							<text x="112" y="146" text-anchor="middle" fill="#e9edf3" font-size="14" font-weight="600" font-family="TikTok Sans, sans-serif">Svelte 5 SPA</text>
+							<text x="112" y="166" text-anchor="middle" fill="#939db0" font-size="12" font-family="TikTok Sans, sans-serif">Rust WASM + i18n</text>
 						</g>
 
 						<g class="diag-node" data-node="gateway" tabindex="0" role="button" aria-label="pomelli-gap embedded GAP v2.2.0 Rust gateway">
-							<rect x="284" y="104" width="208" height="92" rx="4" fill="#2436ff" stroke="#2436ff" stroke-width="1.5"></rect>
-							<text x="388" y="144" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="600" font-family="Switzer, sans-serif">pomelli-gap</text>
-							<text x="388" y="166" text-anchor="middle" fill="#ffffff" font-size="12" font-family="Switzer, sans-serif">GAP v2.2.0 · 54 ops</text>
+							<rect x="284" y="104" width="208" height="92" rx="4" fill="#5a9bfc" stroke="#5a9bfc" stroke-width="1.5"></rect>
+							<text x="388" y="144" text-anchor="middle" fill="#0a0d14" font-size="15" font-weight="700" font-family="TikTok Sans, sans-serif">pomelli-gap</text>
+							<text x="388" y="166" text-anchor="middle" fill="#0a0d14" font-size="12" font-weight="500" font-family="TikTok Sans, sans-serif">GAP v2.2.0 · 54 ops</text>
 						</g>
 
 						<g class="diag-node" data-node="policy" tabindex="0" role="button" aria-label="Cedar authorization and BLAKE3 audit chain">
-							<rect x="300" y="20" width="176" height="56" rx="4" fill="#ffffff" stroke="#0a0a0a" stroke-width="1.5"></rect>
-							<text x="388" y="45" text-anchor="middle" fill="#0a0a0a" font-size="13" font-weight="600" font-family="Switzer, sans-serif">Cedar + BLAKE3</text>
-							<text x="388" y="63" text-anchor="middle" fill="#555555" font-size="11" font-family="Switzer, sans-serif">W3C VC v2.0 Receipts</text>
+							<rect x="300" y="20" width="176" height="56" rx="4" fill="#131824" stroke="#e9edf3" stroke-width="1.5"></rect>
+							<text x="388" y="45" text-anchor="middle" fill="#e9edf3" font-size="13" font-weight="600" font-family="TikTok Sans, sans-serif">Cedar + BLAKE3</text>
+							<text x="388" y="63" text-anchor="middle" fill="#939db0" font-size="11" font-family="TikTok Sans, sans-serif">W3C VC v2.0 Receipts</text>
 						</g>
 
 						<g class="diag-node" data-node="store" tabindex="0" role="button" aria-label="SQLite store and 0600 Unix domain socket peer">
-							<rect x="300" y="224" width="176" height="56" rx="4" fill="#ffffff" stroke="#0a0a0a" stroke-width="1.5"></rect>
-							<text x="388" y="249" text-anchor="middle" fill="#0a0a0a" font-size="13" font-weight="600" font-family="Switzer, sans-serif">SQLite + 0600 UDS</text>
-							<text x="388" y="267" text-anchor="middle" fill="#555555" font-size="11" font-family="Switzer, sans-serif">14 tables · Saga undo</text>
+							<rect x="300" y="224" width="176" height="56" rx="4" fill="#131824" stroke="#e9edf3" stroke-width="1.5"></rect>
+							<text x="388" y="249" text-anchor="middle" fill="#e9edf3" font-size="13" font-weight="600" font-family="TikTok Sans, sans-serif">SQLite + 0600 UDS</text>
+							<text x="388" y="267" text-anchor="middle" fill="#939db0" font-size="11" font-family="TikTok Sans, sans-serif">14 tables · Saga undo</text>
 						</g>
 
 						<g class="diag-node" data-node="s1" tabindex="0" role="button" aria-label="System-1 laya decision router">
-							<rect x="600" y="32" width="256" height="60" rx="4" fill="#ffffff" stroke="#0a0a0a" stroke-width="1.5"></rect>
-							<text x="728" y="58" text-anchor="middle" fill="#0a0a0a" font-size="13" font-weight="600" font-family="Switzer, sans-serif">System-1 laya Router</text>
-							<text x="728" y="76" text-anchor="middle" fill="#555555" font-size="11" font-family="Switzer, sans-serif">OllamaS1Bridge · /v1/systemone</text>
+							<rect x="600" y="32" width="256" height="60" rx="4" fill="#131824" stroke="#e9edf3" stroke-width="1.5"></rect>
+							<text x="728" y="58" text-anchor="middle" fill="#e9edf3" font-size="13" font-weight="600" font-family="TikTok Sans, sans-serif">System-1 laya Router</text>
+							<text x="728" y="76" text-anchor="middle" fill="#939db0" font-size="11" font-family="TikTok Sans, sans-serif">OllamaS1Bridge · /v1/systemone</text>
 						</g>
 
 						<g class="diag-node" data-node="providers" tabindex="0" role="button" aria-label="15 AI providers and gateways">
-							<rect x="600" y="120" width="256" height="60" rx="4" fill="#ffffff" stroke="#0a0a0a" stroke-width="1.5"></rect>
-							<text x="728" y="146" text-anchor="middle" fill="#0a0a0a" font-size="13" font-weight="600" font-family="Switzer, sans-serif">15 AI Providers</text>
-							<text x="728" y="164" text-anchor="middle" fill="#555555" font-size="11" font-family="Switzer, sans-serif">Ollama, Anthropic, OpenAI, DeepSeek</text>
+							<rect x="600" y="120" width="256" height="60" rx="4" fill="#131824" stroke="#e9edf3" stroke-width="1.5"></rect>
+							<text x="728" y="146" text-anchor="middle" fill="#e9edf3" font-size="13" font-weight="600" font-family="TikTok Sans, sans-serif">15 AI Providers</text>
+							<text x="728" y="164" text-anchor="middle" fill="#939db0" font-size="11" font-family="TikTok Sans, sans-serif">Ollama, Anthropic, OpenAI, DeepSeek</text>
 						</g>
 
 						<g class="diag-node" data-node="whisper" tabindex="0" role="button" aria-label="Offline local Whisper STT">
-							<rect x="600" y="208" width="256" height="60" rx="4" fill="#ffffff" stroke="#0a0a0a" stroke-width="1.5"></rect>
-							<text x="728" y="234" text-anchor="middle" fill="#0a0a0a" font-size="13" font-weight="600" font-family="Switzer, sans-serif">Local Whisper STT</text>
-							<text x="728" y="252" text-anchor="middle" fill="#555555" font-size="11" font-family="Switzer, sans-serif">Offline MediaRecorder fallback</text>
+							<rect x="600" y="208" width="256" height="60" rx="4" fill="#131824" stroke="#e9edf3" stroke-width="1.5"></rect>
+							<text x="728" y="234" text-anchor="middle" fill="#e9edf3" font-size="13" font-weight="600" font-family="TikTok Sans, sans-serif">Local Whisper STT</text>
+							<text x="728" y="252" text-anchor="middle" fill="#939db0" font-size="11" font-family="TikTok Sans, sans-serif">Offline MediaRecorder fallback</text>
 						</g>
 					</svg>
+
 					<div class="diag-mobile-list" role="group" aria-label="GAP v2.2.0 architecture nodes">
 						<button type="button" class="diag-m-btn" data-node="spa">Svelte 5 SPA · Rust WASM + i18n</button>
 						<button type="button" class="diag-m-btn is-focal" data-node="gateway">pomelli-gap · GAP v2.2.0 · 54 ops</button>
@@ -325,68 +388,76 @@
 			</div>
 		</section>
 
-		<!-- SECTION 3: FEATURES — 50/50 split: Statement cell left, alternating dark rows right -->
-		<section id="features" class="features-split">
-			<div class="feat-left">
-				<h2 class="zigzag-title" data-reveal>
-					<span class="zz-line zz-left" data-i18n="feat.l1">One core,</span>
-					<span class="zz-line zz-right" data-i18n="feat.l2">every protocol</span>
-				</h2>
-				<div class="feat-left-foot">
-					<p class="feat-left-copy" data-i18n="feat.copy">
-						Zero Node runtime. One native Rust binary serves the compiled Svelte 5 static app, GraphQL, streaming AG-UI, MCP, A2A, and a 0600 Unix peer socket with zero drift.
-					</p>
-					<a class="btn-accent" href="#quickstart" data-i18n="feat.cta">See quickstart</a>
-				</div>
-			</div>
+		<!-- SECTION 5: FEATURES — Panel with Margin Notes (dark-room blueprint) -->
+		<section id="features" class="section-block features-section">
+			<div class="container">
+				<div class="panel-layout">
+					<div class="margin-col margin-left">
+						<h2 class="section-head" data-i18n="feat.heading">Built for real control</h2>
+						<button type="button" class="margin-note" data-target="ctrl-provider">
+							<span class="note-title">15 AI Providers</span>
+							<span class="note-desc">Route across Ollama, Anthropic, OpenAI, DeepSeek, or local gateways.</span>
+						</button>
+						<button type="button" class="margin-note" data-target="ctrl-voice">
+							<span class="note-title">Offline Whisper STT</span>
+							<span class="note-desc">Automatic local MediaRecorder dictation inside Omni Browser.</span>
+						</button>
+						<button type="button" class="margin-note" data-target="ctrl-s1">
+							<span class="note-title">System-1 laya Audit</span>
+							<span class="note-desc">Calibrated brand-safety decisions before anything ships.</span>
+						</button>
+					</div>
 
-			<div class="feat-right">
-				<div class="feat-row row-a" data-reveal>
-					<h3 class="feat-row-title" data-i18n="feat.r1Title">Native GAP v2.2.0</h3>
-					<p class="feat-row-desc" data-i18n="feat.r1Desc">Embedded gateway with zero composition warnings, Saga compensation undo, and tamper-evident BLAKE3 audit chains.</p>
-					<ul class="feat-terms">
-						<li>GAP-QL &amp; W3C VC</li>
-						<li>MCP &amp; A2A v1.0</li>
-						<li>AG-UI v1.0 SSE</li>
-					</ul>
-				</div>
-				<div class="feat-row row-b" data-reveal>
-					<h3 class="feat-row-title" data-i18n="feat.r2Title">15 AI Providers</h3>
-					<p class="feat-row-desc" data-i18n="feat.r2Desc">Route chat, vision, image, video, and System-1 decisions across local Ollama models or any OpenAI-compatible gateway.</p>
-					<ul class="feat-terms">
-						<li>Ollama gemma4</li>
-						<li>laya System-1</li>
-						<li>Anthropic &amp; OpenAI</li>
-					</ul>
-				</div>
-				<div class="feat-row row-a" data-reveal>
-					<h3 class="feat-row-title" data-i18n="feat.r3Title">Growth &amp; SEO Suite</h3>
-					<p class="feat-row-desc" data-i18n="feat.r3Desc">Go beyond the original with JSON-LD schema injection, llms.txt checks, Unslop CRO copy, and 21-rule ad compliance.</p>
-					<ul class="feat-terms">
-						<li>SEO &amp; GEO Audit</li>
-						<li>4-Platform Ad Pack</li>
-						<li>21 Compliance Rules</li>
-					</ul>
-				</div>
-				<div class="feat-row row-b" data-reveal>
-					<h3 class="feat-row-title" data-i18n="feat.r4Title">Offline Voice &amp; i18n</h3>
-					<p class="feat-row-desc" data-i18n="feat.r4Desc">Automatic local Whisper transcription when browser speech networks fail, plus 100% key parity across four languages.</p>
-					<ul class="feat-terms">
-						<li>Whisper local STT</li>
-						<li>EN / VI / CN / JP</li>
-						<li>11-Stop Tour &amp; Lab</li>
-					</ul>
+					<div class="studio-panel" data-ui="studio-panel" data-reveal>
+						<p class="panel-title">Campaign Composer</p>
+						<div class="panel-field" id="ctrl-provider">
+							<span class="pf-label">Active route</span>
+							<span class="pf-value">ollama · gemma4:31b-cloud</span>
+						</div>
+						<div class="panel-field" id="ctrl-voice">
+							<span class="pf-label">Voice dictation</span>
+							<span class="pf-value">Whisper local fallback · EN / VI / CN / JP</span>
+						</div>
+						<div class="panel-field" id="ctrl-s1">
+							<span class="pf-label">System-1 guard</span>
+							<span class="pf-value">Brand Safe: 92% · Alignment: 3.1/4</span>
+						</div>
+						<div class="panel-field" id="ctrl-styles">
+							<span class="pf-label">Photoshoot engine</span>
+							<span class="pf-value">43 templates across 7 studio categories</span>
+						</div>
+						<div class="panel-field" id="ctrl-growth">
+							<span class="pf-label">Growth &amp; SEO</span>
+							<span class="pf-value">JSON-LD, llms.txt &amp; 21 compliance rules</span>
+						</div>
+						<div class="panel-field" id="ctrl-gap">
+							<span class="pf-label">Native transport</span>
+							<span class="pf-value">GAP-QL, AG-UI SSE, MCP &amp; A2A v1.0</span>
+						</div>
+					</div>
+
+					<div class="margin-col margin-right">
+						<button type="button" class="margin-note" data-target="ctrl-styles">
+							<span class="note-title">43 Photoshoot Styles</span>
+							<span class="note-desc">Guided shoots pick 6-of-43 templates tuned to your Brand DNA.</span>
+						</button>
+						<button type="button" class="margin-note" data-target="ctrl-growth">
+							<span class="note-title">Growth &amp; Compliance</span>
+							<span class="note-desc">Technical SEO, GEO citability, CRO copy, and 21 ad rules.</span>
+						</button>
+						<button type="button" class="margin-note" data-target="ctrl-gap">
+							<span class="note-title">Zero Node Drift</span>
+							<span class="note-desc">Every endpoint ships inside one strict Rust GAP v2.2.0 binary.</span>
+						</button>
+					</div>
 				</div>
 			</div>
 		</section>
 
-		<!-- SECTION 4: PROOF — Recognition as a borderless alternating table -->
-		<section id="proof" class="proof-section">
-			<div class="section-pad">
-				<h2 class="stepped-head" data-reveal>
-					<span class="step-l1" data-i18n="proof.l1">Measured,</span>
-					<span class="step-l2" data-i18n="proof.l2">not promised</span>
-				</h2>
+		<!-- SECTION 6: PROOF — Verified 2026 Benchmarks Table -->
+		<section id="proof" class="section-block proof-section">
+			<div class="container">
+				<h2 class="section-display" data-reveal data-i18n="proof.heading">Measured, not promised</h2>
 
 				<table class="proof-table" data-reveal>
 					<caption class="visually-hidden">Verified 2026 runtime benchmarks and quality checks for Omni Open Pomelli v0.2.0</caption>
@@ -417,20 +488,19 @@
 							<td>Warm <code>Query.gap.decide</code> on <code>laya:322m-multilingual-bf16</code></td>
 							<td class="num-col">99.8% confidence</td>
 						</tr>
-						<tr class="blank-sep"><td colspan="4" aria-hidden="true"></td></tr>
-						<tr class="alt-row">
+						<tr>
 							<td>v0.2.0</td>
 							<td>Offline Whisper STT</td>
 							<td>End-to-end <code>Query.transcribeAudio</code> with synthesized WAV</td>
 							<td class="num-col">7.3s exact match</td>
 						</tr>
-						<tr>
+						<tr class="alt-row">
 							<td></td>
 							<td>Visual &amp; i18n Parity</td>
 							<td>Playwright 1440×900 &amp; Vitest key parity across 4 locales</td>
 							<td class="num-col">0 errors · 7/7 pass</td>
 						</tr>
-						<tr class="alt-row">
+						<tr>
 							<td></td>
 							<td>Safety Invariants</td>
 							<td><code>forbid(unsafe_code)</code>, Cedar policy, clippy strict</td>
@@ -441,118 +511,107 @@
 			</div>
 		</section>
 
-		<!-- SECTION 5: FAQ — Full-bleed alternating flat bands, all answers visible -->
-		<section id="faq" class="faq-section">
-			<div class="faq-head-band">
-				<h2 class="faq-display" data-reveal data-i18n="faq.heading">Common questions</h2>
-			</div>
-			<div class="faq-band faq-white" data-reveal>
-				<div class="faq-grid">
-					<h3 class="faq-q" data-i18n="faq.q1">Need Google credentials?</h3>
-					<p class="faq-a" data-i18n="faq.a1">No. Every workspace record lives in local SQLite, layout and WCAG math execute in Rust WASM inside your browser, and AI calls route to whichever local or cloud provider you configure.</p>
+		<!-- SECTION 7: FAQ — Large Questions, Answers Beside (all open) -->
+		<section id="faq" class="section-block faq-section">
+			<div class="container">
+				<div class="faq-row faq-header-row">
+					<h2 class="faq-label" data-i18n="faq.heading">Common questions</h2>
 				</div>
-			</div>
-			<div class="faq-band faq-grey" data-reveal>
-				<div class="faq-grid">
-					<h3 class="faq-q" data-i18n="faq.q2">How does offline dictation work?</h3>
-					<p class="faq-a" data-i18n="faq.a2">When Web Speech reports a network block, the client switches automatically to local MediaRecorder audio sent straight to <code>Query.transcribeAudio</code> on the Rust backend, transcribed offline by Whisper.</p>
+				<div class="faq-row" data-reveal>
+					<h3 class="faq-q">Need Google credentials?</h3>
+					<p class="faq-a">No. Every workspace record lives in local SQLite, layout and WCAG math execute in Rust WASM inside your browser, and AI calls route to whichever local or cloud provider you configure.</p>
 				</div>
-			</div>
-			<div class="faq-band faq-white" data-reveal>
-				<div class="faq-grid">
-					<h3 class="faq-q" data-i18n="faq.q3">CI/CD with private GraphProtocol?</h3>
-					<p class="faq-a" data-i18n="faq.a3">Yes. Frontend, WASM, site checks, and static SPA releases run without extra secrets. Adding a repository secret named <code>GRAPHPROTOCOL_TOKEN</code> unlocks full Linux and macOS Rust binary builds.</p>
+				<div class="faq-row" data-reveal>
+					<h3 class="faq-q">How does Whisper work?</h3>
+					<p class="faq-a">When Web Speech hits a network block, the client switches automatically to local MediaRecorder audio sent straight to <code>Query.transcribeAudio</code> on the Rust backend, transcribed offline by Whisper.</p>
 				</div>
-			</div>
-			<div class="faq-band faq-grey" data-reveal>
-				<div class="faq-grid">
-					<h3 class="faq-q" data-i18n="faq.q4">Which AI providers work?</h3>
-					<p class="faq-a" data-i18n="faq.a4">15 providers are pre-seeded: Ollama local and cloud (<code>gemma4:31b-cloud</code> and <code>laya:322m-multilingual-bf16</code>), Anthropic, Google Gemini, OpenAI, DeepSeek, MiniMax, GLM, 9Router, LiteLLM, OpenRouter, ComfyUI, Imagen, and the $0 WASM studio engine.</p>
+				<div class="faq-row" data-reveal>
+					<h3 class="faq-q">CI/CD with private GAP?</h3>
+					<p class="faq-a">Yes. Frontend, WASM, GitHub Pages, and static SPA releases run without extra secrets. Adding <code>GRAPHPROTOCOL_TOKEN</code> unlocks full Linux and macOS Rust binary builds.</p>
 				</div>
-			</div>
-			<div class="faq-band faq-white" data-reveal>
-				<div class="faq-grid">
-					<h3 class="faq-q" data-i18n="faq.q5">How to learn safely?</h3>
-					<p class="faq-a" data-i18n="faq.a5">Press <code>Shift+?</code> anywhere in the app to open the 11-stop Spotlight Tour and 10-stage Live E2E Campaign Lab. Sandbox mode creates an isolated Kuroba Roastery brand that cleans up in one click.</p>
+				<div class="faq-row" data-reveal>
+					<h3 class="faq-q">Which AI providers work?</h3>
+					<p class="faq-a">15 providers are pre-seeded: Ollama local and cloud (<code>gemma4:31b-cloud</code> and <code>laya:322m-multilingual-bf16</code>), Anthropic, Google Gemini, OpenAI, DeepSeek, MiniMax, GLM, 9Router, LiteLLM, OpenRouter, ComfyUI, Imagen, and the $0 WASM studio engine.</p>
+				</div>
+				<div class="faq-row" data-reveal>
+					<h3 class="faq-q">How to learn safely?</h3>
+					<p class="faq-a">Press <code>Shift+?</code> anywhere in the app to open the 11-stop Spotlight Tour and 10-stage Live E2E Campaign Lab. Sandbox mode creates an isolated Kuroba Roastery brand that cleans up in one click.</p>
 				</div>
 			</div>
 		</section>
 
-		<!-- SECTION 6: CTA — Inverted full-bleed dark band -->
-		<section id="quickstart" class="cta-section">
-			<div class="cta-inner">
-				<h2 class="cta-title" data-reveal>
-					<span class="line-mask"><span class="line-inner" data-i18n="cta.l1">Run your studio,</span></span>
-					<span class="line-mask"><span class="line-inner" data-i18n="cta.l2">own the graph.</span></span>
-				</h2>
+		<!-- SECTION 8: CTA — First Step, Already Open (Full-bleed #5a9bfc Accent Band) -->
+		<section id="quickstart" class="cta-band">
+			<div class="container cta-grid">
+				<div class="cta-left">
+					<h2 class="cta-display">
+						<span class="line-mask"><span class="line-inner" data-i18n="cta.l1">Own your</span></span>
+						<span class="line-mask"><span class="line-inner" data-i18n="cta.l2">studio.</span></span>
+					</h2>
+					<p class="cta-copy" data-i18n="cta.copyText">
+						Single Apple Silicon binary, portable static SPA bundle, and verified SHA-256 checksums on Release v0.2.0.
+					</p>
+				</div>
 
-				<div class="cmd-block" data-ui="quickstart-cmd" data-reveal>
-					<pre><code id="qs-code">./pomelli-gap serve \
+				<div class="launch-dialog" data-ui="launch-dialog" data-reveal>
+					<p class="dlg-title" data-i18n="cta.dlgTitle">Configure your local launch</p>
+					<div class="dlg-row">
+						<span class="dlg-label">Provider</span>
+						<div class="seg-group" role="group" aria-label="Default provider">
+							<button type="button" class="dlg-seg active" data-provider="ollama" aria-pressed="true">Ollama</button>
+							<button type="button" class="dlg-seg" data-provider="anthropic" aria-pressed="false">Anthropic</button>
+							<button type="button" class="dlg-seg" data-provider="openai" aria-pressed="false">OpenAI</button>
+						</div>
+					</div>
+					<div class="dlg-row">
+						<span class="dlg-label">Port</span>
+						<div class="seg-group" role="group" aria-label="Listen port">
+							<button type="button" class="dlg-port active" data-port="4173" aria-pressed="true">4173</button>
+							<button type="button" class="dlg-port" data-port="8080" aria-pressed="false">8080</button>
+						</div>
+					</div>
+					<pre class="dlg-cmd"><code id="qs-code">./pomelli-gap serve \
   --listen 127.0.0.1:4173 \
   --web-dir ./build \
   --db ./data/pomelli.db \
   --uds ~/.gap/run/pomelli.sock</code></pre>
-					<button type="button" class="btn-surface copy-btn" id="copy-cmd" data-i18n="cta.copy">Copy command</button>
+					<div class="dlg-actions">
+						<button type="button" class="dlg-copy" id="copy-cmd" data-i18n="cta.copy">Copy command</button>
+						<a class="dlg-download" href="https://github.com/vnknowledge2014/omni-open-pomelli/releases/tag/v0.2.0" data-i18n="cta.button">Download v0.2.0</a>
+					</div>
 					<span class="visually-hidden" id="copy-status" aria-live="polite"></span>
-				</div>
-
-				<div class="cta-bottom">
-					<p class="cta-copy" data-i18n="cta.copyText">
-						Single binary release for Apple Silicon, plus the portable static SPA bundle and SHA-256 checksums.
-					</p>
-					<a
-						class="btn-accent cta-btn"
-						href="https://github.com/vnknowledge2014/omni-open-pomelli/releases/tag/v0.2.0"
-						data-i18n="cta.button"
-					>Download Release v0.2.0</a>
 				</div>
 			</div>
 		</section>
 	</main>
 
-	<!-- SECTION 7: FOOTER — 4 columns above, full-width SVG wordmark below -->
+	<!-- SECTION 9: Quiet Single-Line Footer + Full-Width Accessible SVG Wordmark -->
 	<footer class="site-footer">
-		<div class="footer-cols">
-			<div>
-				<p class="foot-head">Product</p>
-				<a href="#parity">1:1 Visual Parity</a>
-				<a href="#architecture">GAP Architecture</a>
-				<a href="#features">Core Features</a>
-				<a href="#proof">Benchmarks</a>
+		<div class="container">
+			<div class="footer-line">
+				<span class="foot-muted">Native Rust brand studio</span>
+				<nav class="foot-links" aria-label="Footer">
+					<a href="./DESIGN.md">DESIGN.md</a>
+					<a href="./llms.txt">llms.txt</a>
+					<a href="https://github.com/vnknowledge2014/omni-open-pomelli">GitHub</a>
+					<a href="https://github.com/vnknowledge2014/omni-open-pomelli/releases">Releases</a>
+				</nav>
+				<span class="foot-muted foot-right">2026 · Apache-2.0</span>
 			</div>
-			<div>
-				<p class="foot-head">Protocols</p>
-				<a href="#architecture">GAP-QL &amp; Receipts</a>
-				<a href="#architecture">AG-UI v1.0 SSE</a>
-				<a href="#architecture">MCP &amp; A2A v1.0</a>
-				<a href="#architecture">0600 UDS Peer</a>
-			</div>
-			<div>
-				<p class="foot-head">Resources</p>
-				<a href="./DESIGN.md">DESIGN.md</a>
-				<a href="./llms.txt">llms.txt</a>
-				<a href="#faq">FAQ</a>
-				<a href="#quickstart">Quickstart</a>
-			</div>
-			<div>
-				<p class="foot-head">Repository</p>
-				<a href="https://github.com/vnknowledge2014/omni-open-pomelli">GitHub Source</a>
-				<a href="https://github.com/vnknowledge2014/omni-open-pomelli/releases">Releases (v0.2.0)</a>
-				<a href="https://github.com/vnknowledge2014/omni-open-pomelli/actions">Actions CI/CD</a>
-				<a href="https://github.com/vnknowledge2014/omni-open-pomelli/blob/main/LICENSE">Apache-2.0</a>
-			</div>
-		</div>
 
-		<div class="footer-wordmark-wrap">
 			<svg class="footer-wordmark" viewBox="0 0 1280 124" width="1280" height="124" role="img" aria-labelledby="wm-title wm-desc">
 				<title id="wm-title">Omni Open Pomelli</title>
 				<desc id="wm-desc">Omni Open Pomelli full-width typographic wordmark</desc>
-				<text x="0" y="102" fill="#ffffff" font-family="Switzer, -apple-system, sans-serif" font-size="118" font-weight="600" letter-spacing="-4.5">OMNI OPEN POMELLI</text>
+				<text x="0" y="100" fill="#e9edf3" font-family="TikTok Sans, -apple-system, sans-serif" font-size="110" font-weight="800" letter-spacing="-3">OMNI OPEN POMELLI</text>
 			</svg>
-			<p class="footer-legal">Apache License 2.0 · Built on GraphProtocol (GAP v2.2.0) · vnknowledge2014/omni-open-pomelli</p>
 		</div>
 	</footer>
 
+	<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" defer></script>
+	<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js" defer></script>
+	<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js" defer></script>
+	<script src="./scenes/stage.js" defer></script>
+	<script src="./scenes/exhibit.js" defer></script>
 	<script src="./app.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Omni Open Pomelli — Product Launch Keynote</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=TikTok+Sans:wdth,wght@75..150,400..800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background: #05070c;
+      color: #e9edf3;
+      font-family: "TikTok Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    #root {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background: #05070c;
+    }
+    .clip {
+      position: absolute;
+      inset: 0;
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+      will-change: transform, opacity, filter;
+    }
+    .center-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .display-hero {
+      font-size: 88px;
+      font-weight: 700;
+      font-variation-settings: "wdth" 122;
+      letter-spacing: -0.03em;
+      line-height: 1.0;
+      color: #f3f6fb;
+    }
+    .accent-text { color: #5a9bfc; }
+
+    /* Scene 2: Apple 3D Studio Bezel Reveal */
+    .reveal-stage {
+      perspective: 1400px;
+      background: #05070c;
+    }
+    .overhead-light {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 720px;
+      height: 4px;
+      margin-left: -360px;
+      background: rgba(233, 237, 243, 0.55);
+      opacity: 0;
+    }
+    .device-bezel {
+      position: absolute;
+      left: 160px;
+      bottom: 84px;
+      width: 960px;
+      height: 556px;
+      border-radius: 18px;
+      padding: 12px;
+      background: #141923;
+      box-shadow: 0 56px 120px rgba(0, 0, 0, 0.72), inset 0 0 0 1px rgba(233, 237, 243, 0.16);
+      transform-origin: center bottom;
+      will-change: transform, opacity;
+    }
+    .device-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0a0d14;
+    }
+    .device-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+    .bottom-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 24px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: #e9edf3;
+    }
+
+    /* Scene 3: Studio Craft Montage */
+    .split-craft {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 56px 64px;
+      gap: 32px;
+      background: #05070c;
+    }
+    .craft-copy {
+      width: 390px;
+      flex-shrink: 0;
+    }
+    .craft-kicker {
+      font-size: 20px;
+      font-weight: 500;
+      color: #5a9bfc;
+      margin-bottom: 14px;
+      letter-spacing: 0.01em;
+    }
+    .craft-h {
+      font-size: 56px;
+      font-weight: 700;
+      font-variation-settings: "wdth" 116;
+      letter-spacing: -0.03em;
+      line-height: 1.02;
+      color: #f3f6fb;
+    }
+    .craft-pair {
+      display: flex;
+      gap: 20px;
+      flex: 1;
+      height: 580px;
+    }
+    .craft-pair img {
+      width: calc(50% - 10px);
+      height: 100%;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+    }
+    .full-plate {
+      position: relative;
+      background: #05070c;
+    }
+    .full-plate img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.84) contrast(1.06);
+    }
+    .plate-scrim {
+      position: absolute;
+      inset: 0;
+      background: rgba(5, 7, 12, 0.34);
+    }
+    .plate-label {
+      position: absolute;
+      left: 72px;
+      bottom: 64px;
+      font-size: 62px;
+      font-weight: 700;
+      font-variation-settings: "wdth" 118;
+      letter-spacing: -0.03em;
+      line-height: 1.0;
+      color: #ffffff;
+    }
+    .ui-frame-wrap {
+      padding: 46px 76px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #05070c;
+    }
+    .ui-plate {
+      width: 1040px;
+      height: 560px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0a0d14;
+      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(233, 237, 243, 0.12);
+    }
+    .ui-plate img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+    .ui-caption {
+      margin-top: 22px;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #f3f6fb;
+    }
+
+    /* Scene 4: Protocol Engine 2x2 Stats */
+    .stats-stage {
+      padding: 96px 110px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #05070c;
+    }
+    .stats-title {
+      font-size: 40px;
+      font-weight: 600;
+      color: #9ba5b8;
+      letter-spacing: -0.02em;
+      margin-bottom: 48px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px 72px;
+    }
+    .stat-item {
+      border-top: 2px solid #5a9bfc;
+      padding-top: 18px;
+      will-change: transform, opacity;
+    }
+    .stat-num {
+      font-size: 82px;
+      font-weight: 700;
+      font-variation-settings: "wdth" 120;
+      letter-spacing: -0.04em;
+      line-height: 0.96;
+      color: #f3f6fb;
+    }
+    .stat-label {
+      margin-top: 10px;
+      font-size: 22px;
+      font-weight: 400;
+      color: #9ba5b8;
+    }
+
+    /* Scene 5: Locale Burst Tag */
+    .locale-badge {
+      position: absolute;
+      left: 72px;
+      bottom: 54px;
+      padding: 14px 26px;
+      background: rgba(5, 7, 12, 0.9);
+      color: #f3f6fb;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      border-left: 4px solid #5a9bfc;
+    }
+
+    /* Scene 6: Breath Dot -> Rule */
+    .breath-rule {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 12px;
+      height: 12px;
+      margin-left: -6px;
+      margin-top: -6px;
+      border-radius: 999px;
+      background: #5a9bfc;
+    }
+    .e2e-progress-track {
+      width: 1040px;
+      height: 4px;
+      background: #1b2232;
+      margin-top: 18px;
+      overflow: hidden;
+    }
+    .e2e-progress-fill {
+      width: 100%;
+      height: 100%;
+      background: #5a9bfc;
+      transform-origin: left center;
+    }
+
+    /* Scene 7: Iconic Lockup */
+    .lockup-title {
+      font-size: 74px;
+      font-weight: 800;
+      font-variation-settings: "wdth" 135;
+      letter-spacing: -0.02em;
+      line-height: 1.0;
+      color: #f3f6fb;
+    }
+    .lockup-rule {
+      width: 96px;
+      height: 3px;
+      background: #5a9bfc;
+      margin: 28px auto;
+    }
+    .lockup-meta {
+      font-size: 24px;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      color: #9ba5b8;
+    }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="root" data-width="1280" data-height="720" data-fps="30">
+    <audio id="keynote-audio" src="audio/keynote-score.wav" data-start="0" data-duration="26" data-volume="0.96"></audio>
+
+    <!-- 0.0 - 1.1s: Hook 1 -->
+    <div id="s1a" class="clip center-stage">
+      <div id="s1a-wrap">
+        <div class="display-hero">Brand studio.</div>
+      </div>
+    </div>
+
+    <!-- 1.1 - 2.4s: Hook 2 -->
+    <div id="s1b" class="clip center-stage">
+      <div id="s1b-wrap">
+        <div class="display-hero">Rebuilt in <span class="accent-text">Rust.</span></div>
+      </div>
+    </div>
+
+    <!-- 2.4 - 6.2s: Apple 3D Device Bezel Reveal -->
+    <div id="s2" class="clip reveal-stage">
+      <div id="overhead" class="overhead-light"></div>
+      <div id="device" class="device-bezel">
+        <div class="device-screen">
+          <img id="device-img" src="assets/rebuilt-campaigns.png" alt="Omni Open Pomelli Campaigns workspace">
+        </div>
+      </div>
+      <div id="s2-cap" class="bottom-line">Zero Node runtime. One native binary.</div>
+    </div>
+
+    <!-- 6.2 - 7.8s: Studio Craft Split -->
+    <div id="s3a" class="clip split-craft">
+      <div class="craft-copy">
+        <div class="craft-kicker">Solstice Matcha Bar</div>
+        <div class="craft-h">Real studio<br>light.</div>
+      </div>
+      <div class="craft-pair">
+        <img id="c-img-1" src="assets/matcha-tin.jpg" alt="Matcha tin on travertine">
+        <img id="c-img-2" src="assets/cafe-stillness.jpg" alt="Minimalist cedar matcha bar">
+      </div>
+    </div>
+
+    <!-- 7.8 - 9.3s: Full-bleed Campaign Gift Set -->
+    <div id="s3b" class="clip full-plate">
+      <img id="c-img-3" src="assets/brand-gift-set.jpg" alt="Seasonal matcha gift set">
+      <div class="plate-scrim"></div>
+      <div id="s3b-cap" class="plate-label">Every asset<br>brand-matched.</div>
+    </div>
+
+    <!-- 9.3 - 10.8s: 43 Photoshoot Templates -->
+    <div id="s3c" class="clip ui-frame-wrap">
+      <div class="ui-plate"><img id="ps-img" src="assets/02-photoshoot.png" alt="Photoshoot 43 templates"></div>
+      <div class="ui-caption">43 photoshoot templates.</div>
+    </div>
+
+    <!-- 10.8 - 12.9s: GAP v2.2.0 Monumental Numbers -->
+    <div id="s4a" class="clip stats-stage">
+      <div class="stats-title">Native GraphProtocol GAP v2.2.0</div>
+      <div class="stats-grid">
+        <div class="stat-item" id="st1">
+          <div class="stat-num">54</div>
+          <div class="stat-label">Typed GAP-QL operations</div>
+        </div>
+        <div class="stat-item" id="st2">
+          <div class="stat-num">15</div>
+          <div class="stat-label">Seeded AI providers &amp; gateways</div>
+        </div>
+        <div class="stat-item" id="st3">
+          <div class="stat-num">0</div>
+          <div class="stat-label">Composition warnings</div>
+        </div>
+        <div class="stat-item" id="st4">
+          <div class="stat-num accent-text">99.8%</div>
+          <div class="stat-label">System-1 laya confidence</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 12.9 - 14.8s: Live BLAKE3 / W3C VC GAP Tab -->
+    <div id="s4b" class="clip ui-frame-wrap">
+      <div class="ui-plate"><img id="gap-img" src="assets/07-gap-native-tab.png" alt="GAP Native proof receipts"></div>
+      <div class="ui-caption">Cedar &amp; BLAKE3 receipts.</div>
+    </div>
+
+    <!-- 14.8 - 16.3s: Growth & SEO -->
+    <div id="s5a" class="clip ui-frame-wrap">
+      <div class="ui-plate"><img id="gr-img" src="assets/05-growth.png" alt="Growth SEO and Compliance Studio"></div>
+      <div class="ui-caption">SEO &amp; compliance.</div>
+    </div>
+
+    <!-- 16.3 - 17.6s: Promo Video + Offline Whisper -->
+    <div id="s5b" class="clip ui-frame-wrap">
+      <div class="ui-plate"><img id="vd-img" src="assets/03-video.png" alt="Promo Video 4 modes"></div>
+      <div class="ui-caption">Video &amp; Whisper.</div>
+    </div>
+
+    <!-- 17.6 - 19.2s: Rapid Locale Bursts -->
+    <div id="s5c" class="clip">
+      <img src="assets/01-vi-campaigns.png" style="width:100%;height:100%;object-fit:cover;object-position:top;" alt="Vietnamese locale">
+      <div class="locale-badge">EN · <span class="accent-text">VI</span> · CN · JP</div>
+    </div>
+    <div id="s5d" class="clip">
+      <img src="assets/02-cn-campaigns.png" style="width:100%;height:100%;object-fit:cover;object-position:top;" alt="Chinese locale">
+      <div class="locale-badge">EN · VI · <span class="accent-text">CN</span> · JP</div>
+    </div>
+    <div id="s5e" class="clip">
+      <img src="assets/03-jp-campaigns.png" style="width:100%;height:100%;object-fit:cover;object-position:top;" alt="Japanese locale">
+      <div class="locale-badge">EN · VI · CN · <span class="accent-text">JP</span></div>
+    </div>
+
+    <!-- 19.2 - 19.6s: Stillness Before Climax -->
+    <div id="s6-breath" class="clip">
+      <div id="breath-dot" class="breath-rule"></div>
+    </div>
+
+    <!-- 19.6 - 22.5s: 10/10 Live E2E Proof -->
+    <div id="s6" class="clip ui-frame-wrap">
+      <div class="ui-plate"><img id="e2e-img" src="assets/05-e2e-10-stages-done.png" alt="10 of 10 live E2E stages verified"></div>
+      <div class="e2e-progress-track"><div id="e2e-bar" class="e2e-progress-fill"></div></div>
+      <div class="ui-caption">10 live stages. 48 seconds. Local-first.</div>
+    </div>
+
+    <!-- 22.5 - 26.0s: Iconic Lockup -->
+    <div id="s7" class="clip center-stage">
+      <div id="s7-wrap">
+        <div class="lockup-title">OMNI OPEN POMELLI</div>
+        <div class="lockup-rule"></div>
+        <div class="lockup-meta">v0.2.0 · GraphProtocol GAP v2.2.0 · Apache-2.0</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const show = (sel, t) => tl.set(sel, { autoAlpha: 1 }, t);
+    const hide = (sel, t) => tl.set(sel, { autoAlpha: 0 }, t);
+
+    // 0.0 - 1.1s: "Brand studio." -> Z push exit
+    show("#s1a", 0);
+    tl.fromTo("#s1a-wrap", { scale: 0.9, y: 26, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.48, ease: "expo.out" }, 0);
+    tl.to("#s1a-wrap", { scale: 1.2, filter: "blur(10px)", duration: 0.2, ease: "power3.in" }, 0.9);
+    tl.to("#s1a-wrap", { opacity: 0.12, duration: 0.2, ease: "none" }, 0.9);
+    hide("#s1a", 1.1);
+
+    // 1.1 - 2.4s: "Rebuilt in Rust." -> matching Z push entry & exit
+    show("#s1b", 1.1);
+    tl.fromTo("#s1b-wrap", { scale: 0.75, filter: "blur(10px)", opacity: 0.15 }, { scale: 1, filter: "blur(0px)", opacity: 1, duration: 0.48, ease: "expo.out" }, 1.1);
+    tl.to("#s1b-wrap", { scale: 1.2, filter: "blur(10px)", duration: 0.2, ease: "power3.in" }, 2.2);
+    tl.to("#s1b-wrap", { opacity: 0.12, duration: 0.2, ease: "none" }, 2.2);
+    hide("#s1b", 2.4);
+
+    // 2.4 - 6.2s: Apple 3D Hardware Reveal (pure GSAP transform, zero CSS transform conflict)
+    show("#s2", 2.4);
+    tl.to("#overhead", { opacity: 1, duration: 0.6, ease: "expo.out" }, 2.4);
+    tl.fromTo("#device",
+      { y: 240, rotationX: 22, scale: 0.84, opacity: 0.25 },
+      { y: 0, rotationX: 0, scale: 1, opacity: 1, duration: 1.35, ease: "expo.out" },
+      2.4
+    );
+    tl.to("#device-img", { scale: 1.06, duration: 3.4, ease: "none" }, 2.8);
+    tl.fromTo("#s2-cap", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "expo.out" }, 3.15);
+    tl.to("#s2", { x: -48, opacity: 0.15, duration: 0.22, ease: "power3.in" }, 5.98);
+    hide("#s2", 6.2);
+
+    // 6.2 - 7.8s: Studio Craft Split (matching X vector)
+    show("#s3a", 6.2);
+    tl.fromTo("#s3a", { x: 56, opacity: 0.15 }, { x: 0, opacity: 1, duration: 0.42, ease: "expo.out" }, 6.2);
+    tl.fromTo("#c-img-1", { scale: 1.08 }, { scale: 1.0, duration: 1.6, ease: "none" }, 6.2);
+    tl.fromTo("#c-img-2", { scale: 1.0 }, { scale: 1.07, duration: 1.6, ease: "none" }, 6.2);
+    hide("#s3a", 7.8);
+
+    // 7.8 - 9.3s: Full-bleed Campaign Gift Set (hard cut)
+    show("#s3b", 7.8);
+    tl.fromTo("#c-img-3", { scale: 1.0 }, { scale: 1.08, duration: 1.5, ease: "none" }, 7.8);
+    tl.fromTo("#s3b-cap", { y: 32, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "expo.out" }, 7.85);
+    hide("#s3b", 9.3);
+
+    // 9.3 - 10.8s: 43 Photoshoot Templates
+    show("#s3c", 9.3);
+    tl.fromTo("#ps-img", { scale: 1.0 }, { scale: 1.05, duration: 1.5, ease: "none" }, 9.3);
+    hide("#s3c", 10.8);
+
+    // 10.8 - 12.9s: GAP v2.2.0 Monumental Metrics
+    show("#s4a", 10.8);
+    tl.fromTo(["#st1", "#st2", "#st3", "#st4"],
+      { y: 28, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.5, stagger: 0.12, ease: "expo.out" },
+      10.82
+    );
+    tl.to("#s4a", { x: -48, opacity: 0.15, duration: 0.2, ease: "power3.in" }, 12.7);
+    hide("#s4a", 12.9);
+
+    // 12.9 - 14.8s: Live BLAKE3 / W3C VC Receipts (matching X)
+    show("#s4b", 12.9);
+    tl.fromTo("#s4b", { x: 56, opacity: 0.15 }, { x: 0, opacity: 1, duration: 0.4, ease: "expo.out" }, 12.9);
+    tl.fromTo("#gap-img", { scale: 1.0 }, { scale: 1.045, duration: 1.9, ease: "none" }, 12.9);
+    hide("#s4b", 14.8);
+
+    // 14.8 - 16.3s: Growth & SEO
+    show("#s5a", 14.8);
+    tl.fromTo("#gr-img", { scale: 1.02 }, { scale: 1.07, duration: 1.5, ease: "none" }, 14.8);
+    hide("#s5a", 16.3);
+
+    // 16.3 - 17.6s: Promo Video + Offline Whisper
+    show("#s5b", 16.3);
+    tl.fromTo("#vd-img", { scale: 1.0 }, { scale: 1.05, duration: 1.3, ease: "none" }, 16.3);
+    hide("#s5b", 17.6);
+
+    // 17.6 - 19.2s: Rapid Locale Bursts (VI -> CN -> JP)
+    show("#s5c", 17.6);
+    hide("#s5c", 18.13);
+    show("#s5d", 18.13);
+    hide("#s5d", 18.66);
+    show("#s5e", 18.66);
+    hide("#s5e", 19.2);
+
+    // 19.2 - 19.6s: Stillness before climax (0.4s breath)
+    show("#s6-breath", 19.2);
+    tl.fromTo("#breath-dot", { scale: 0 }, { scale: 1.4, duration: 0.22, ease: "expo.out" }, 19.2);
+    tl.to("#breath-dot", { scaleX: 120, scaleY: 0.25, opacity: 0.65, duration: 0.18, ease: "power3.in" }, 19.42);
+    hide("#s6-breath", 19.6);
+
+    // 19.6 - 22.5s: 10/10 Live E2E Proof
+    show("#s6", 19.6);
+    tl.fromTo("#e2e-img", { scale: 0.98 }, { scale: 1.04, duration: 2.9, ease: "none" }, 19.6);
+    tl.fromTo("#e2e-bar", { scaleX: 0 }, { scaleX: 1, duration: 2.4, ease: "expo.out" }, 19.65);
+    tl.to("#s6", { scale: 0.86, filter: "blur(10px)", duration: 0.22, ease: "power3.in" }, 22.28);
+    tl.to("#s6", { opacity: 0.12, duration: 0.22, ease: "none" }, 22.28);
+    hide("#s6", 22.5);
+
+    // 22.5 - 26.0s: Iconic Lockup (inverse Z pull arrival)
+    show("#s7", 22.5);
+    tl.fromTo("#s7-wrap", { scale: 1.24, filter: "blur(10px)", opacity: 0.15 }, { scale: 1, filter: "blur(0px)", opacity: 1, duration: 0.72, ease: "expo.out" }, 22.5);
+    tl.to({}, { duration: 2.78 }, 23.22);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["root"] = tl;
+  </script>
+</body>
+</html>

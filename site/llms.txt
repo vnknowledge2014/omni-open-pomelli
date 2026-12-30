@@ -1,14 +1,26 @@
 # Omni Open Pomelli
 
-> 1:1 open-source rebuild of Google Labs Pomelli running natively in Rust on GraphProtocol (GAP v2.2.0), paired with a Svelte 5 static SPA, Rust WASM layout/color engine, 15 AI providers, System-1 laya routing, 43 photoshoot templates, Growth/SEO suite, offline local Whisper STT, and EN/VI/CN/JP localization.
+> 1:1 open-source rebuild of Google Labs Pomelli running natively in Rust on GraphProtocol (GAP v2.2.0), with a Svelte 5 static SPA, Rust WASM visual engine, 15 AI providers (including Ollama gemma4:31b-cloud and calibrated System-1 laya router), 43 photoshoot templates, Growth/SEO/Compliance studio, offline local Whisper STT, EN/VI/CN/JP localization, 11-stop Spotlight Tour, and 10-stage Live E2E Campaign Lab.
 
-## Links
+## Key Links
+- [Live Site & Cinema Showcase](https://vnknowledge2014.github.io/omni-open-pomelli/)
+- [Product Launch Keynote Film (26s MP4)](https://vnknowledge2014.github.io/omni-open-pomelli/media/pomelli-keynote.mp4)
+- [Real Feature Demo Walkthrough (40s MP4)](https://vnknowledge2014.github.io/omni-open-pomelli/media/pomelli-demo.mp4)
+- [Design System Spec](https://vnknowledge2014.github.io/omni-open-pomelli/DESIGN.md)
+- [GitHub Repository](https://github.com/vnknowledge2014/omni-open-pomelli)
+- [Releases & Binaries (v0.2.0)](https://github.com/vnknowledge2014/omni-open-pomelli/releases/tag/v0.2.0)
 
-- [Product Site](https://vnknowledge2014.github.io/omni-open-pomelli/): GitHub Pages showcase with 1:1 parity slider, orthogonal GAP architecture diagram, latency breakdown, benchmarks, FAQ, and quickstart.
-- [GitHub Repository](https://github.com/vnknowledge2014/omni-open-pomelli): Full Rust (`pomelli-gap`), Svelte 5 static SPA, Rust WASM (`pomelli_wasm`), Cedar policy, and CI/CD source code under Apache-2.0.
-- [Releases](https://github.com/vnknowledge2014/omni-open-pomelli/releases): Tagged builds including `v0.2.0` static SPA bundle, checksums, and release notes.
-- [Design System](https://vnknowledge2014.github.io/omni-open-pomelli/DESIGN.md): Compact 9-section visual authority specification (`editorial-report`, WCAG AA verified).
-- [Interactive Parity Slider](https://vnknowledge2014.github.io/omni-open-pomelli/#parity): Compare captured Google Pomelli screens against rebuilt Omni Open Pomelli screens across Campaigns, Brand DNA, Photoshoot, Promo Video, and Websites.
-- [GAP v2.2.0 Architecture](https://vnknowledge2014.github.io/omni-open-pomelli/#architecture): 4-stage live E2E timing bar and orthogonal 7-node SVG diagram covering GAP-QL, MCP, A2A v1.0, AG-UI v1.0 SSE, Cedar, BLAKE3 audit chain, SQLite, 0600 UDS, and local Whisper STT.
-- [Verified Benchmarks](https://vnknowledge2014.github.io/omni-open-pomelli/#proof): Measured runtime metrics from the live 10-stage E2E campaign suite, `Query.gap.decide`, and offline Whisper transcription.
-- [FAQ](https://vnknowledge2014.github.io/omni-open-pomelli/#faq): Straight answers on local-first operation, private `GraphProtocol` dependency, offline voice input, and supported AI providers.
+## Feature Demo Chapters
+- `0:00` Brand DNA & Rust WASM (WCAG contrast, CMYK print specs, System-1 Brand Audit)
+- `0:08` Campaigns Studio (single-row composer, Unslop framework, calibrated Brand Safe badges)
+- `0:16` Photoshoot 43 & Promo Video (guided 6-of-43 templates, 4 video export modes)
+- `0:24` Growth / SEO & AG-UI Stream (JSON-LD SEO, 21-rule ad compliance, AG-UI v1.0 SSE)
+- `0:32` 4 Locales, Spotlight Tour & 10/10 E2E Lab (EN/VI/CN/JP, Shift+? tour, BLAKE3 receipts)
+
+## Native GAP v2.2.0 Endpoints
+- Static SPA & Health: `/` · `/healthz`
+- GAP-QL (GraphQL + W3C VC Receipts): `POST /graphql`
+- AG-UI v1.0 SSE: `POST /ag-ui` · `GET /ag-ui/capabilities`
+- MCP: `POST /mcp`
+- A2A v1.0: `GET /.well-known/agent-card.json` · `POST /a2a`
+- NGC Peer UDS (`0600`): `unix://~/.gap/run/pomelli.sock`
