@@ -1,0 +1,24 @@
+# Dependencies & build outputs
+node_modules/
+.svelte-kit/
+build/
+pomelli-gap/target/
+rust-wasm/target/
+
+# Local runtime state & signing keys (contains receipt-signing.key)
+.gap-state/
+
+# Local SQLite database & WAL files
+data/*.db
+data/*.db-wal
+data/*.db-shm
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# OS & logs
+.DS_Store
+*.log
+rea-evidence/*-stderr.log

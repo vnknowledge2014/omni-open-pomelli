@@ -1,0 +1,46 @@
+[package]
+name = "pomelli-gap"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.98.1"
+license = "Apache-2.0"
+description = "Native GraphProtocol (GAP v2.2.0) embedded gateway, peer subgraph, SQLite store, multi-provider AI/S1 router, and Growth/SEO/Studio backend for Pomelli Open"
+
+[lib]
+name = "pomelli_gap"
+path = "src/lib.rs"
+
+[[bin]]
+name = "pomelli-gap"
+path = "src/main.rs"
+
+[dependencies]
+gap-core = { git = "https://github.com/vnknowledge2014/GraphProtocol.git", tag = "v2.2.0" }
+gap-sec = { git = "https://github.com/vnknowledge2014/GraphProtocol.git", tag = "v2.2.0" }
+gap-ngc-sdk = { git = "https://github.com/vnknowledge2014/GraphProtocol.git", tag = "v2.2.0" }
+gap-net = { git = "https://github.com/vnknowledge2014/GraphProtocol.git", tag = "v2.2.0" }
+gap-proto = { git = "https://github.com/vnknowledge2014/GraphProtocol.git", tag = "v2.2.0" }
+gap-transport = { git = "https://github.com/vnknowledge2014/GraphProtocol.git", tag = "v2.2.0", default-features = false, features = ["embed-ipc"] }
+gap-server = { git = "https://github.com/vnknowledge2014/GraphProtocol.git", tag = "v2.2.0", default-features = false, features = ["embed-minimal", "embed-ipc", "s1"] }
+
+axum = "0.8.9"
+blake3 = "1.8.9"
+bytes = "1"
+chrono = { version = "0.4", features = ["serde"] }
+futures-util = "0.3.34"
+http = "1"
+prost-types = "0.14.6"
+regex = "1"
+rusqlite = { version = "0.43.0", features = ["bundled"] }
+rustls = "0.23"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "net", "sync", "time", "io-util", "signal"] }
+tower-http = { version = "0.7.1", features = ["fs", "cors"] }
+uuid = { version = "1.29.3", features = ["serde", "v4", "v7"] }
+webpki-roots = "1"
+zeroize = "1"
+
+[dev-dependencies]
+tempfile = "3.27"
+tower = { version = "0.5.3", features = ["util"] }

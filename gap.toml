@@ -1,0 +1,39 @@
+# Pomelli Open — Standalone / Federated GAP v2.2.0 Supergraph Descriptor
+# Run embedded standalone server (recommended):
+#   ./pomelli-gap/target/release/pomelli-gap serve --listen 127.0.0.1:4173 --web-dir ./build --db ./data/pomelli.db --uds ~/.gap/run/pomelli.sock
+#
+# Or mount Pomelli as a local 0600 UDS peer branch in a global GraphProtocol supergraph:
+profile = "dev"
+
+[auth]
+allow_anonymous = true
+
+[storage]
+sqlite_path = ".gap-state/context.db"
+
+[security]
+policy_dir = "policies"
+
+[server]
+listen = "127.0.0.1:4174"
+shutdown_grace_ms = 2000
+
+[limits]
+request_deadline_ms = 120000
+
+[federation]
+node_id = "pomelli-supergraph-peer"
+max_hops = 4
+inbound_enabled = true
+
+[federation.mtls]
+require_client_cert = false
+
+[[branches]]
+id = "pomelli"
+protocol = "peer"
+trust = "T1"
+
+[branches.peer]
+transport = "unix"
+endpoint = "unix:///Users/mike/.gap/run/pomelli.sock"
