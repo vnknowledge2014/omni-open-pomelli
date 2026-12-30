@@ -923,5 +923,27 @@ export const pomelliGap = {
 			{ key, valueJson: JSON.stringify(value) },
 			'setAppSetting'
 		);
+	},
+
+	async transcribeAudio(
+		audioBase64: string,
+		mimeType?: string,
+		lang?: string
+	): Promise<{ ok: boolean; text: string; engine?: string; latencyMs?: number; error?: string }> {
+		const data = await gql<{ transcribeAudio: { found: boolean; itemJson: string } }>(
+			`query TranscribeAudio($audioBase64: String!, $mimeType: String, $lang: String) {
+				transcribeAudio(audioBase64: $audioBase64, mimeType: $mimeType, lang: $lang) { found itemJson }
+			}`,
+			{
+				audioBase64,
+				mimeType: mimeType ?? null,
+				lang: lang ?? null
+			},
+			'transcribeAudio'
+		);
+		return parseJson(data.transcribeAudio.itemJson, {
+			ok: data.transcribeAudio.found,
+			text: ''
+		});
 	}
 };

@@ -1995,6 +1995,7 @@ name = "pomelli-gap"
 version = "0.2.0"
 dependencies = [
  "axum",
+ "base64",
  "blake3",
  "bytes",
  "chrono",

@@ -25,6 +25,7 @@ class AppState {
 	switchBusinessOpen = $state(false);
 	bannerDismissed = $state(false);
 	toastMessage = $state<string | null>(null);
+	toastTone = $state<'success' | 'info' | 'warning' | 'error'>('success');
 	private toastTimer: ReturnType<typeof setTimeout> | null = null;
 	private booting = false;
 
@@ -69,12 +70,24 @@ class AppState {
 		}
 	}
 
-	toast(msg: string) {
+	toast(msg: string, tone?: 'success' | 'info' | 'warning' | 'error') {
 		this.toastMessage = msg;
+		if (tone) {
+			this.toastTone = tone;
+		} else {
+			const lower = msg.toLowerCase();
+			if (lower.includes('error') || lower.includes('failed') || lower.includes('denied') || lower.includes('unable') || lower.includes('could not')) {
+				this.toastTone = 'error';
+			} else if (lower.includes('warning') || lower.includes('not supported') || lower.includes('unavailable')) {
+				this.toastTone = 'warning';
+			} else {
+				this.toastTone = 'success';
+			}
+		}
 		if (this.toastTimer) clearTimeout(this.toastTimer);
 		this.toastTimer = setTimeout(() => {
 			this.toastMessage = null;
-		}, 3600);
+		}, 4200);
 	}
 
 	get activeChatLabel(): string {

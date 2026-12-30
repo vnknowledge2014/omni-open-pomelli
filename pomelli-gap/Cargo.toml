@@ -24,6 +24,7 @@ gap-transport = { git = "https://github.com/vnknowledge2014/GraphProtocol.git", 
 gap-server = { git = "https://github.com/vnknowledge2014/GraphProtocol.git", tag = "v2.2.0", default-features = false, features = ["embed-minimal", "embed-ipc", "s1"] }
 
 axum = "0.8.9"
+base64 = "0.22"
 blake3 = "1.8.9"
 bytes = "1"
 chrono = { version = "0.4", features = ["serde"] }

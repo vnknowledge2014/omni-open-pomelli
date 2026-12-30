@@ -18,6 +18,7 @@ pub mod policy;
 pub mod providers;
 pub mod runtime;
 pub mod s1_bridge;
+pub mod speech;
 pub mod studio;
 
 pub use a2a_agent::PomelliA2aAgent;

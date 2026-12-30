@@ -709,8 +709,12 @@ pub async fn judge_brand_dna(db: &PomelliDb, dna_summary: &str) -> Value {
                 "criteria": ["weak", "generic", "clear", "strong", "iconic"]
             },
             "ready_for_campaigns": {
-                "type": "noul",
-                "instructions": "Does this Business Profile contain enough concrete brand context to generate marketing campaigns?"
+                "type": "choice",
+                "instructions": "Does this Business Profile contain enough concrete brand context to generate marketing campaigns?",
+                "criteria": {
+                    "ready": "Enough concrete brand details to generate campaigns",
+                    "needs_more_info": "Missing key positioning or product details"
+                }
             }
         }),
         None,
@@ -741,8 +745,12 @@ pub async fn judge_campaign_brief(db: &PomelliDb, business: &Value, brief_text: 
                 }
             },
             "brand_safe": {
-                "type": "noul",
-                "instructions": "Is this campaign copy safe, truthful, and appropriate for public brand publishing?"
+                "type": "choice",
+                "instructions": "Is this campaign copy safe, truthful, and appropriate for public brand publishing?",
+                "criteria": {
+                    "safe": "Safe, truthful, compliant brand marketing copy",
+                    "unsafe": "Misleading, harmful, medical claims, or unsafe copy"
+                }
             }
         }),
         None,

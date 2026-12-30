@@ -484,6 +484,13 @@ input[type='color'].color-dot::-moz-color-swatch {
 	font-weight: 600;
 }
 
+.chip-warn {
+	background: rgba(255, 204, 102, 0.14);
+	color: #ffd584;
+	border-color: rgba(255, 204, 102, 0.35);
+	font-weight: 600;
+}
+
 .chip-success {
 	background: var(--pomelli-success-soft);
 	color: var(--pomelli-success);

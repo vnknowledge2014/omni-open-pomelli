@@ -187,6 +187,8 @@ type Query {
   reaParity: JsonItemPayload! @cost(weight: 1)
   """Read recent BLAKE3-chained tamper-evident audit records."""
   auditTrail(limit: Int): [AuditEntryInfo!]! @cost(weight: 1)
+  """Transcribe recorded microphone audio locally via GAP Whisper STT (offline-safe for Omni Browser)."""
+  transcribeAudio(audioBase64: String!, mimeType: String, lang: String): JsonItemPayload! @cost(weight: 3)
 }
 
 type Mutation {
@@ -600,6 +602,23 @@ impl PomelliConnector {
                         m
                     })
                     .collect())
+            }
+            "transcribeAudio" => {
+                let b64 = req_str(args, "audioBase64")?;
+                let mime = opt_str(args, "mimeType");
+                let lang = opt_str(args, "lang");
+                let result = crate::speech::transcribe_audio_base64(
+                    &b64,
+                    mime.as_deref(),
+                    lang.as_deref(),
+                )
+                .await;
+                let ok = result.get("ok").and_then(Value::as_bool).unwrap_or(false);
+                let mut m = Map::new();
+                m.insert("found".to_owned(), Value::Bool(ok));
+                m.insert("itemJson".to_owned(), Value::String(json_s(&result)));
+                m.insert("businessJson".to_owned(), Value::String("null".to_owned()));
+                Ok(vec![m])
             }
             other => Err(NgcErrorInfo::new(
                 NgcErrorCode::NotFound,
@@ -1259,6 +1278,7 @@ fn build_operation_descriptors() -> Vec<OperationDescriptor> {
         mk_op("reaLedger", OpKind::Query, "Read REA finding ledger", 1, SideEffectHint::SeNone, "", "{ reaLedger { ledger } }"),
         mk_op("reaParity", OpKind::Query, "Read 1:1 visual parity matrix", 1, SideEffectHint::SeNone, "", "{ reaParity { found itemJson } }"),
         mk_op("auditTrail", OpKind::Query, "Read BLAKE3 audit records", 1, SideEffectHint::SeNone, "", "{ auditTrail(limit: 20) { seq action resource decision hash } }"),
+        mk_op("transcribeAudio", OpKind::Query, "Transcribe microphone audio locally via Whisper STT", 3, SideEffectHint::SeNone, "", "{ transcribeAudio(audioBase64: \"\", mimeType: \"audio/webm\") { found itemJson } }"),
         mk_op("createBusiness", OpKind::Mutation, "Create business profile from URL or manual", 3, SideEffectHint::SeReversible, "undoLastAction", "mutation { createBusiness(name: \"Demo\") { ok auditHash } }"),
         mk_op("updateBusiness", OpKind::Mutation, "Update business profile", 1, SideEffectHint::SeReversible, "undoLastAction", "mutation { updateBusiness(id: \"biz_1\", patchJson: \"{}\") { ok } }"),
         mk_op("activateBusiness", OpKind::Mutation, "Activate business profile", 1, SideEffectHint::SeReversible, "undoLastAction", "mutation { activateBusiness(id: \"biz_1\") { ok } }"),

@@ -286,12 +286,13 @@ async fn full_native_gap_v22_integration() {
 
     let (_, parity_res) = gql(
         &app,
-        r#"{ reaParity { found itemJson } auditTrail(limit: 10) { seq action hash } }"#,
+        r#"{ reaParity { found itemJson } auditTrail(limit: 10) { seq action hash } transcribeAudio(audioBase64: "!!!invalid!!!", mimeType: "audio/webm") { found itemJson } }"#,
         json!({}),
     )
     .await;
-    assert!(parity_res["errors"].is_null(), "reaParity/audit errors: {parity_res}");
+    assert!(parity_res["errors"].is_null(), "reaParity/audit/transcribe errors: {parity_res}");
     assert_eq!(parity_res["data"]["reaParity"]["found"], true);
+    assert_eq!(parity_res["data"]["transcribeAudio"]["found"], false);
     assert!(
         !parity_res["data"]["auditTrail"]
             .as_array()

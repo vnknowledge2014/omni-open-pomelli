@@ -37,14 +37,15 @@
 			onResult: (transcript, isFinal) => {
 				if (isFinal) input = input ? `${input} ${transcript}` : transcript;
 			},
+			onStatus: (msg) => appState.toast(msg, 'info'),
 			onEnd: () => (listening = false),
 			onError: (msg) => {
 				listening = false;
-				appState.toast(msg);
+				appState.toast(msg, 'error');
 			},
 			onUnsupported: () => {
 				listening = false;
-				appState.toast('Voice dictation is not supported in this browser');
+				appState.toast('Voice dictation is not supported in this browser', 'warning');
 			}
 		});
 	}

@@ -59,16 +59,41 @@
 			onResult: (transcript, isFinal) => {
 				if (isFinal) prompt = prompt ? `${prompt} ${transcript}` : transcript;
 			},
+			onStatus: (msg) => appState.toast(msg, 'info'),
 			onEnd: () => (listening = false),
 			onError: (msg) => {
 				listening = false;
-				appState.toast(msg);
+				appState.toast(msg, 'error');
 			},
 			onUnsupported: () => {
 				listening = false;
-				appState.toast('Voice dictation is not supported in this browser');
+				appState.toast('Voice dictation is not supported in this browser', 'warning');
 			}
 		});
+	}
+
+	function formatAlignment(verdict: CampaignRecord['system1Verdict']): string {
+		const raw = verdict?.verdicts?.voice_alignment?.answer;
+		const num = Number(raw);
+		return Number.isFinite(num) ? num.toFixed(1) : '—';
+	}
+
+	function brandSafeBadge(verdict: CampaignRecord['system1Verdict']): { pct: number; cls: string } {
+		const bs = verdict?.verdicts?.brand_safe;
+		let prob = 0.9;
+		if (bs) {
+			if (bs.probabilities && typeof bs.probabilities.safe === 'number') {
+				prob = bs.probabilities.safe;
+			} else if (typeof bs.answer === 'string') {
+				const lower = bs.answer.toLowerCase();
+				prob = lower === 'safe' ? Math.max(0.5, 0.5 + (Number(bs.confidence ?? 0.8) / 2)) : Math.min(0.49, 0.5 - (Number(bs.confidence ?? 0.8) / 2));
+			} else if (typeof bs.answer === 'number') {
+				prob = bs.answer;
+			}
+		}
+		const pct = Math.max(0, Math.min(100, Math.round(prob * 100)));
+		const cls = pct >= 70 ? 'chip-success' : pct >= 40 ? 'chip-warn' : 'chip-danger';
+		return { pct, cls };
 	}
 	let editingImageSrc = $derived(
 		editingCreative?.imageUrl?.trim() || editingImageFallback || EDITORIAL_DEFAULTS[0]
@@ -304,7 +329,7 @@
 			<!-- Product pill + popover -->
 			<button
 				type="button"
-				class={['gm3-pill', Boolean(selectedProduct) && 'active']}
+				class={['gm3-pill', 'product-pill', Boolean(selectedProduct) && 'active']}
 				style="anchor-name:--cmp-prod-trigger;"
 				popovertarget="cmp-product-popover"
 			>
@@ -572,10 +597,10 @@
 						<div class="cmp-badges">
 							<span class="chip chip-lime">
 								<span class="material-symbols-outlined" style="font-size:13px;">bolt</span>
-								Alignment: {cmp.system1Verdict.verdicts.voice_alignment?.answer ?? '—'}/4
+								Alignment: {formatAlignment(cmp.system1Verdict)}/4
 							</span>
-							<span class="chip chip-success">
-								Brand Safe: {Math.round(Number(cmp.system1Verdict.verdicts.brand_safe?.answer ?? 0.9) * 100)}%
+							<span class={['chip', brandSafeBadge(cmp.system1Verdict).cls]}>
+								Brand Safe: {brandSafeBadge(cmp.system1Verdict).pct}%
 							</span>
 						</div>
 					{/if}
@@ -719,7 +744,7 @@
 		padding: 18px 0 28px;
 	}
 	.composer-box {
-		max-width: 780px;
+		max-width: 840px;
 		margin: 0 auto;
 		background: #1c1d1e;
 		border: 1px solid rgba(197, 209, 140, 0.5);
@@ -754,19 +779,21 @@
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
-		flex-wrap: wrap;
+		flex-wrap: nowrap;
 		gap: 10px;
 		margin-top: 12px;
 	}
 	.composer-pills {
 		display: flex;
-		gap: 8px;
-		flex-wrap: wrap;
+		gap: 7px;
+		flex-wrap: nowrap;
 		align-items: center;
+		min-width: 0;
+		flex: 1;
 	}
 	.gm3-pill {
 		height: 36px;
-		padding: 0 14px;
+		padding: 0 12px;
 		border-radius: 999px;
 		background: #2b2c2f;
 		border: 1px solid rgba(255, 255, 255, 0.08);
@@ -775,9 +802,15 @@
 		font-weight: 500;
 		display: inline-flex;
 		align-items: center;
-		gap: 7px;
+		gap: 6px;
+		white-space: nowrap;
+		flex-shrink: 0;
 		cursor: pointer;
 		transition: background-color 0.14s ease, border-color 0.14s ease;
+	}
+	.gm3-pill.product-pill {
+		flex-shrink: 1;
+		min-width: 0;
 	}
 	.gm3-pill:hover {
 		background: #35373b;
@@ -797,14 +830,25 @@
 		font-size: 18px;
 	}
 	.pill-text {
-		max-width: 140px;
+		max-width: 145px;
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
 	}
 	.generate-cta {
-		height: 38px;
-		padding: 0 20px;
+		height: 36px;
+		padding: 0 18px;
+		flex-shrink: 0;
+		white-space: nowrap;
+	}
+	@media (max-width: 760px) {
+		.composer-controls,
+		.composer-pills {
+			flex-wrap: wrap;
+		}
+		.generate-cta {
+			margin-left: auto;
+		}
 	}
 	.composer-disclaimer {
 		text-align: center;
