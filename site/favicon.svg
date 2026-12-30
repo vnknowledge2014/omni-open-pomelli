@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Pomelli Open">
+  <rect width="64" height="64" rx="14" fill="#181c04" />
+  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#c5d18c" stroke-opacity="0.24" stroke-width="1.5" />
+  <!-- Google Labs-inspired crisp conical flask -->
+  <path
+    d="M25 14h14M27.5 14v13.2L17.2 44.6c-1.5 2.5.3 5.4 3.2 5.4h23.2c2.9 0 4.7-2.9 3.2-5.4L36.5 27.2V14"
+    fill="none"
+    stroke="#c5d18c"
+    stroke-width="3.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M22.8 39.2c3.2-1.8 6.3 1.8 9.4 0s6.1 1.6 9.1-.1l2.8 4.8c.5.9-.1 2.1-1.2 2.1H21.1c-1.1 0-1.7-1.2-1.2-2.1l2.9-4.7z"
+    fill="#c5d18c"
+    fill-opacity="0.88"
+  />
+  <circle cx="29" cy="33.5" r="1.7" fill="#c5d18c" />
+  <circle cx="35.5" cy="29.5" r="1.2" fill="#c5d18c" fill-opacity="0.8" />
+</svg>

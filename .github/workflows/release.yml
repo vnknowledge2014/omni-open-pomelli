@@ -1,0 +1,164 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v0.2.0)"
+        required: true
+        default: "v0.2.0"
+
+permissions:
+  contents: write
+
+jobs:
+  build-web:
+    name: Build Static SPA Bundle
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm test
+      - working-directory: rust-wasm
+        run: cargo test
+      - run: pnpm build
+
+      - name: Package static SPA tarball
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          PKG="omni-open-pomelli-${TAG}-web-spa"
+          mkdir -p "dist/${PKG}"
+          cp -r build policies gap.toml README.md LICENSE CHANGELOG.md "dist/${PKG}/"
+          tar -C dist -czf "dist/${PKG}.tar.gz" "${PKG}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-web-spa
+          path: dist/*.tar.gz
+
+  build-rust-matrix:
+    name: Build pomelli-gap (${{ matrix.target }})
+    needs: build-web
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+          - os: macos-15
+            target: aarch64-apple-darwin
+    runs-on: ${{ matrix.os }}
+    env:
+      GRAPHPROTOCOL_TOKEN: ${{ secrets.GRAPHPROTOCOL_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check access to GraphProtocol
+        id: access
+        run: |
+          if [ -n "$GRAPHPROTOCOL_TOKEN" ]; then
+            git config --global url."https://x-access-token:${GRAPHPROTOCOL_TOKEN}@github.com/".insteadOf "https://github.com/"
+            echo "can_build=true" >> "$GITHUB_OUTPUT"
+          elif git ls-remote https://github.com/vnknowledge2014/GraphProtocol.git >/dev/null 2>&1; then
+            echo "can_build=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "can_build=false" >> "$GITHUB_OUTPUT"
+            {
+              echo "### Binary build skipped for \`${{ matrix.target }}\`"
+              echo "Set \`GRAPHPROTOCOL_TOKEN\` in repository secrets to build native Rust binaries on CI."
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Download built web bundle
+        if: steps.access.outputs.can_build == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: release-web-spa
+          path: web-dist
+
+      - name: Install Rust 1.98.1
+        if: steps.access.outputs.can_build == 'true'
+        uses: dtolnay/rust-toolchain@1.98.1
+        with:
+          targets: ${{ matrix.target }}
+
+      - name: Cargo cache
+        if: steps.access.outputs.can_build == 'true'
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: pomelli-gap
+
+      - name: Build release binary
+        if: steps.access.outputs.can_build == 'true'
+        working-directory: pomelli-gap
+        run: cargo build --release --target "${{ matrix.target }}"
+
+      - name: Package release archive
+        if: steps.access.outputs.can_build == 'true'
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
+          TARGET: ${{ matrix.target }}
+        run: |
+          PKG="omni-open-pomelli-${TAG}-${TARGET}"
+          mkdir -p "dist/${PKG}"
+          tar -xzf web-dist/omni-open-pomelli-${TAG}-web-spa.tar.gz -C web-dist
+          cp "pomelli-gap/target/${TARGET}/release/pomelli-gap" "dist/${PKG}/"
+          cp -r "web-dist/omni-open-pomelli-${TAG}-web-spa/build" "dist/${PKG}/"
+          cp -r policies gap.toml README.md LICENSE CHANGELOG.md "dist/${PKG}/"
+          tar -C dist -czf "dist/${PKG}.tar.gz" "${PKG}"
+
+      - uses: actions/upload-artifact@v4
+        if: steps.access.outputs.can_build == 'true'
+        with:
+          name: release-${{ matrix.target }}
+          path: dist/*.tar.gz
+
+  publish-release:
+    name: Publish GitHub Release
+    needs: [build-web, build-rust-matrix]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download all release artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Generate SHA-256 checksums
+        working-directory: artifacts
+        run: |
+          sha256sum *.tar.gz > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Create or update GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag || github.ref_name }}
+          name: "Omni Open Pomelli ${{ inputs.tag || github.ref_name }}"
+          generate_release_notes: true
+          draft: false
+          prerelease: false
+          files: |
+            artifacts/*.tar.gz
+            artifacts/SHA256SUMS.txt

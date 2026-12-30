@@ -1,0 +1,116 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  frontend-and-wasm:
+    name: Frontend, i18n & Rust WASM
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install Rust stable + wasm32 target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Type-check Svelte 5 SPA
+        run: pnpm check
+
+      - name: Build static SPA
+        run: pnpm build
+
+      - name: Run Vitest unit & i18n parity tests
+        run: pnpm test
+
+      - name: Run Rust WASM tests
+        working-directory: rust-wasm
+        run: cargo test
+
+  site-check:
+    name: GitHub Pages Site Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate site assets & required files
+        run: |
+          test -f site/index.html
+          test -f site/styles.css
+          test -f site/app.js
+          test -f site/DESIGN.md
+          test -f site/llms.txt
+          python3 - <<'PY'
+          import re, pathlib
+          html = pathlib.Path("site/index.html").read_text(encoding="utf-8")
+          refs = set(re.findall(r'(?:src|href)="\./([^"#?]+)"', html))
+          missing = [r for r in sorted(refs) if not pathlib.Path("site", r).exists()]
+          if missing:
+              raise SystemExit(f"Missing site assets: {missing}")
+          print(f"OK: {len(refs)} local site references verified.")
+          PY
+
+  rust-gap:
+    name: Native Rust GAP Gateway
+    runs-on: ubuntu-latest
+    env:
+      GRAPHPROTOCOL_TOKEN: ${{ secrets.GRAPHPROTOCOL_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check access to private GraphProtocol dependency
+        id: access
+        run: |
+          if [ -n "$GRAPHPROTOCOL_TOKEN" ]; then
+            git config --global url."https://x-access-token:${GRAPHPROTOCOL_TOKEN}@github.com/".insteadOf "https://github.com/"
+            echo "can_build=true" >> "$GITHUB_OUTPUT"
+          elif git ls-remote https://github.com/vnknowledge2014/GraphProtocol.git >/dev/null 2>&1; then
+            echo "can_build=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "can_build=false" >> "$GITHUB_OUTPUT"
+            {
+              echo "### Rust GAP CI skipped (private dependency)"
+              echo "Add a repository secret named \`GRAPHPROTOCOL_TOKEN\` with read access to \`vnknowledge2014/GraphProtocol\` to enable automated \`cargo clippy\` and \`cargo test\`."
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Install Rust 1.98.1
+        if: steps.access.outputs.can_build == 'true'
+        uses: dtolnay/rust-toolchain@1.98.1
+        with:
+          components: clippy
+
+      - name: Cargo cache
+        if: steps.access.outputs.can_build == 'true'
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: pomelli-gap
+
+      - name: Clippy strict
+        if: steps.access.outputs.can_build == 'true'
+        working-directory: pomelli-gap
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Run GAP integration tests
+        if: steps.access.outputs.can_build == 'true'
+        working-directory: pomelli-gap
+        run: cargo test
